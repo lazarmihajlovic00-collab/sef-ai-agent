@@ -1,10 +1,11 @@
-"""Command line: sef-agent seed | sync | eval | ask "pitanje" | serve | verify-audit"""
+"""Command line: sef-agent seed | sync | eval | ask "pitanje" | serve | mcp | mcp-config | verify-audit"""
 
 from __future__ import annotations
 
 import argparse
 import os
 import json
+import sys
 from datetime import date
 from pathlib import Path
 
@@ -76,6 +77,25 @@ def cmd_serve(args) -> None:
     uvicorn.run("sef_agent.api.app:app", host=args.host, port=args.port, reload=False)
 
 
+def cmd_mcp(args) -> None:
+    from .mcp_server import build_server
+
+    init_db()
+    with SessionLocal() as s:
+        if s.execute(select(Invoice.id).limit(1)).first() is None:
+            sys.exit(f"no invoices in {settings.database_url}; run `sef-agent seed` first")
+    build_server().run("stdio")
+
+
+def cmd_mcp_config(args) -> None:
+    """MCP hosts start the server from their own folder, so every path must be absolute."""
+    url = settings.database_url
+    if url.startswith("sqlite:///") and ":memory:" not in url:
+        url = "sqlite:///" + Path(url.removeprefix("sqlite:///")).resolve().as_posix()
+    server = {"command": sys.executable, "args": ["-m", "sef_agent.cli", "mcp"], "env": {"DATABASE_URL": url}}
+    print(json.dumps({"mcpServers": {"sef-e-fakture": server}}, indent=2))
+
+
 def main() -> None:
     p = argparse.ArgumentParser(prog="sef-agent")
     sub = p.add_subparsers(required=True)
@@ -101,6 +121,10 @@ def main() -> None:
     a.add_argument("--host", default="127.0.0.1")
     a.add_argument("--port", type=int, default=8000)
     a.set_defaults(fn=cmd_serve)
+    a = sub.add_parser("mcp", help="run the MCP server over stdio (started by Claude Desktop, not by hand)")
+    a.set_defaults(fn=cmd_mcp)
+    a = sub.add_parser("mcp-config", help="print the configuration block for Claude Desktop")
+    a.set_defaults(fn=cmd_mcp_config)
     args = p.parse_args()
     if settings.sef_mode == "mock":
         os.environ.setdefault("AS_OF_DATE", TODAY.isoformat())  # demo data is anchored to this date
