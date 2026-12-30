@@ -81,3 +81,13 @@ the rules, tools, approvals and evaluation are shared. Results in the README say
 **Trade-offs:** Gemini's free tier may use submitted data to improve Google's models. That is fine for this project's
 fictional invoices, but a real company's invoices need a paid tier (or Claude) with no-training terms. Keeping the
 provider behind two call sites also shows the design is not locked to one vendor.
+
+## D12. MCP server with a smaller tool set than the chat agent (builder design)
+**Question:** People already work in Claude, ChatGPT or Copilot. How can they reach the invoice data from there without
+weakening the controls?
+**Chosen:** a local MCP server (stdio) that reuses the chat agent's query functions. It leaves out `run_sql`, because
+the host app and its prompt are outside our control, and it has no tool that approves, books or pays. The one write is
+a rejection request, addressed by SEF ID, because a duplicate has the same number as the original.
+**Trade-offs:** some free-form questions cannot be answered without SQL. The server is for one local user; a shared
+server needs HTTP transport, OAuth and per-user permissions. Every audit row names the actor "mcp", not a person,
+until there is a login.

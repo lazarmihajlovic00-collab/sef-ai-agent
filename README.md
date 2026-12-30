@@ -26,6 +26,7 @@ That work is repetitive, error-prone and the place where duplicate payments and 
 | Arithmetic | VAT per rate and totals | rules |
 | Booking proposal | account per line: item master, or LLM classification with structured output for free-text lines (Claude or Gemini) | LLM + rules |
 | Questions in Serbian | tool-using agent; every number comes from SQL tools | LLM |
+| Same data inside Claude Desktop or another MCP host | MCP server with 4 read-only tools and 1 request tool | LLM |
 | Accept / reject in SEF, booking | `ActionRequest` waiting for a named person | **person** |
 | Audit | SHA-256 hash chain over every event | system |
 
@@ -44,7 +45,10 @@ flowchart LR
   UI -->|accept / reject| SEF
   CHAT[Chat agent<br/>Claude or Gemini + tools] -->|read-only SQL tools| DB
   CHAT -->|request rejection only| ACT
-  RULES & BOOK & ACT & CHAT --> AUD[(Hash-chained audit log)]
+  HOST[Claude Desktop, Claude Code<br/>or another MCP host] -->|MCP over stdio| MCP[MCP server]
+  MCP -->|same read-only queries| DB
+  MCP -->|request rejection only| ACT
+  RULES & BOOK & ACT & CHAT & MCP --> AUD[(Hash-chained audit log)]
 ```
 
 Design decisions and the reasons behind them are in [DECISIONS.md](DECISIONS.md).
@@ -99,6 +103,29 @@ Against the real SEF demo environment: set `SEF_MODE=http`, `SEF_BASE_URL=https:
 `SEF_API_KEY` (generated in the SEF web app). Check the endpoint names in `sef/client.py` against the Swagger page
 of your environment first.
 
+## Use it from Claude Desktop (MCP)
+
+`sef-agent mcp` is a [Model Context Protocol](https://modelcontextprotocol.io) server over the same data, so an
+accountant can ask about invoices in the AI app they already use.
+
+1. `sef-agent seed` (once, creates the demo data), then `sef-agent mcp-config`.
+2. In Claude Desktop open Settings > Developer > Edit Config, paste the printed block (merge it if `mcpServers`
+   already exists), save, and restart the app completely.
+3. Ask *"Koje fakture imaju promenjen tekući račun?"* or pick the prompt *Jutarnji pregled faktura*.
+
+Any other stdio MCP host works with the same command, arguments and environment.
+
+| Exposed | What it is |
+|---|---|
+| `payables`, `spend_by_supplier`, `list_exceptions`, `get_invoice` | read-only tools, same SQL as the dashboard agent |
+| `request_invoice_rejection` | creates a request that a person approves or denies in the dashboard |
+| `sef://kontrole` | resource: what each control finding means |
+| `jutarnji_pregled` | prompt: a ready-made morning review |
+
+There is no tool that approves, books, pays or runs free SQL. Successful calls are written to the audit log. The server runs
+locally for one user; a shared one needs HTTP transport, login and per-user permissions. The tool results do go to
+the AI provider behind the host, so real invoices need a plan with suitable data terms.
+
 ## Project layout
 
 ```
@@ -110,11 +137,13 @@ sef_agent/
   domain/       chart of accounts excerpt, synthetic data generator
   eval/         evaluation runner and hand-written hard set
   api/          FastAPI app (REST + dashboard)
+  mcp_server.py MCP server (tools, resource, prompt)
   pipeline.py   processing and the human approval step
   audit.py      hash-chained audit log
   roi.py        business-case calculator
 web/            React + TypeScript dashboard (Vite)
-tests/          23 tests, including both agent loops (Claude, Gemini) with scripted fake models
+tests/          33 tests, including both agent loops (Claude, Gemini) with scripted fake models and the MCP server
+                through a real MCP client
 ```
 
 ## Limitations and next steps
