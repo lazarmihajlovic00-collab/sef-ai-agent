@@ -76,8 +76,8 @@ TOOLS = [
           "recenice zakona na kojima se rokovi zasnivaju. limit je najveci broj faktura u listi.",
           {"supplier_query": _NULLABLE_STR, "limit": {"type": "integer"}}, ["supplier_query", "limit"]),
     _tool("ask_rules", "Odgovor iz propisa i uputstava o e-fakturama i PDV-u, sa proverenim citatima. Ne zna nista "
-          "o fakturama firme. question je celo pitanje na srpskom. date (YYYY-MM-DD) je dan za koji pravilo treba da "
-          "vazi, na primer datum fakture; null za danas.",
+          "o fakturama firme. question je pitanje korisnika njegovim recima, bez skracivanja. date (YYYY-MM-DD) je "
+          "dan za koji pravilo treba da vazi, na primer datum fakture; null za danas.",
           {"question": {"type": "string"}, "date": _NULLABLE_STR}, ["question", "date"]),
     _tool("request_invoice_rejection", "Kreira ZAHTEV za odbijanje fakture u SEF-u. Zahtev ne izvrsava nista "
           "dok ga odgovorna osoba ne odobri.",

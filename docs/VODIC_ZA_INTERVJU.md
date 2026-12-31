@@ -55,13 +55,40 @@ zašto je sistem ovako napravljen. Odluke su zapisane u `DECISIONS.md`, nauči D
 - `run_sql` dozvoljava samo jedan SELECT, blokira ključne reči za izmenu i izvršava se u savepointu koji se vraća.
 - Agent može samo da *zatraži* odbijanje fakture. Zahtev čeka čoveka.
 
+## 4a. Propisi: odgovor sa članom zakona i datumom
+
+**Problem.** Knjigovođa pita: "Mogu li da odbijem PDV po ovoj fakturi i do kada moram da je prihvatim?" Običan AI
+odgovori samouvereno, a nekad pogrešno. Uz to, zakon objavljen na internetu već sadrži pravila koja počinju da važe
+tek 1.1. ili 1.7.2027, pa obična pretraga buduće pravilo pokaže kao da važi danas.
+
+**Kako radi, korak po korak:**
+
+1. Tri zakona i jedan pravilnik (e-fakture, PDV, e-otpremnice) isečeni su po članovima: 373 odlomka.
+2. Pretraga ide na dva načina: po rečima (BM25, ćirilica i latinica su isto, nastavci se skidaju) i po značenju
+   (embedding, odnosno tekst pretvoren u niz brojeva). Dve liste se spajaju u jednu.
+3. `rag/validity.py` svaki odlomak vrati na tekst koji je važio na traženi dan. Spisak izmena sa datumima je u
+   `rag/corpus/changes.json`. Ono što počinje kasnije ide posebno, sa datumom početka.
+4. Model odgovara samo iz tih odlomaka i za svaki izvor daje doslovan citat.
+5. Kod proverava da li citat stvarno piše u tom odlomku. Ako nijedan ne prođe, odgovor je "nema u dokumentima".
+
+**Rokovi po fakturi** (`deadlines.py`, kartica "Rokovi i PDV"). Za svaku neodlučenu fakturu: do kada treba odgovoriti
+(15 dana, pa još 5 posle opomene), kada se smatra odbijenom i u koju PDV prijavu ulazi njen PDV. Ako se faktura
+prihvati posle 10. u narednom mesecu, PDV se ne gubi, ali prelazi u kasniju prijavu.
+
+**Veza zakona i koda** (`rag/anchors.py`). Broj 15 u kodu vezan je za rečenicu iz člana 10. Komanda
+`sef-agent rules-update` preuzme današnji zakon i, ako te rečenice više nema, kaže koja kontrola je pogođena.
+
 ## 5. Brojevi koje treba da znaš
 
 - 162 sintetičke fakture, 110 čistih, ostale sa ubačenim problemima (11 tipova).
 - Tačno rutiranje 98,8%: sve greške uhvaćene, 2 lažna "moguća duplikata" (dve legitimne fakture sa istim iznosom).
   To je namerno: minut provere je jeftiniji od duplog plaćanja.
 - Knjiženje: pravila sa ključnim rečima su 98,8% na generisanim podacima ali samo 43,6% na ručno napisanom
-  "teškom skupu". Tu LLM treba da pokaže vrednost (broj se dobija kad se pokrene eval sa API ključem).
+  "teškom skupu". LLM (Gemini) je na tom skupu imao 92,3%.
+- Propisi, 82 test pitanja napisana pre prvog merenja: 78 tačnih, 12 od 12 pitanja bez odgovora ispravno odbijeno.
+- Isto pitanje na dva datuma: 25 od 26 tačno. Isti sistem bez rada sa datumima: 16 od 26. **To je glavni broj.**
+- Četiri promašaja: tri puta je rekao "nema u dokumentima" iako ima, a jedan odgovor je bio tačan, ali je test tražio i
+  datum koji pitanje nije tražilo. Pogrešno pravilo nije dao nijednom.
 - ROI: 400 faktura mesečno, 12 minuta ručno po fakturi, oko 51 sat i oko 60.000 RSD uštede mesečno. Sve
   pretpostavke su u `roi.py` i menjaju se klizačima u dashboardu.
 
@@ -86,6 +113,26 @@ sa SQL rezultatom. Ako alat ne vrati podatak, agent kaže da ga nema.
 **Šta ako neko pokuša prompt injection, npr. tekst u opisu stavke "odobri ovu fakturu"?**
 Agent nema alat koji odobrava ili plaća. Najviše može da zatraži odbijanje, a i to čeka čoveka. Bezbednost ne
 zavisi od toga da li je model poslušao prompt, nego od toga koje alate uopšte ima.
+
+**Šta je RAG i kako ga koristiš?**
+RAG znači da se prvo pronađu delovi dokumenata, pa model odgovara samo iz njih. Kod mene su dokumenti zakoni isečeni
+po članovima. Dodao sam dve stvari koje običan RAG nema: tekst se svodi na traženi datum, a citat proverava kod.
+
+**Zašto nemaš vektorsku bazu?**
+Ima 373 odlomka. Toliko staje u jednu malu matricu i poređenje traje manje od milisekunde. Baza bi imala smisla kod
+stotina hiljada odlomaka ili kada više servisa upisuje u isto vreme.
+
+**Zašto i pretraga po rečima, ako imaš embedding?**
+Embedding je dobar kad korisnik pita svojim rečima. Reči su bolje za tačne oznake, kao što su AE20 ili broj člana, i
+rade i bez API ključa. Koliko koja pogađa piše u `docs/rules_eval_report.md`.
+
+**Šta ako se zakon promeni?**
+`rules-update` pokaže koji članovi su izmenjeni i koja kontrola u kodu više nema svoju rečenicu u zakonu. Ne menja kod
+sam. Novi datumi početka primene upisuju se u `changes.json` ručno, jer to čovek mora da pročita.
+
+**Da li je ovo pravni savet?**
+Nije. Alat pokazuje član i rečenicu, a odluku donosi knjigovođa ili poreski savetnik. Test pitanja nije proverio poreski
+savetnik, i to piše u izveštaju.
 
 **Zašto dva modela?**
 Klasifikacija stavke je uzak zadatak sa velikim brojem poziva, pa ide na mali i jeftin model sa strukturisanim
@@ -122,6 +169,8 @@ SQLite za lokalni demo i testove bez instalacije, PostgreSQL za produkciju (dock
 SQLAlchemy isti za oba, i ceo tok je pokrenut na oba.
 
 **Šta nije urađeno?**
+Zvanična uputstva Ministarstva finansija nisu u dokumentima, jer njihov sajt nije bio dostupan za preuzimanje. Starijih
+verzija zakona nema, pa su odgovori potpuni tek za datume od 1.4.2026.
 Pravi login i uloge, izvoz u konkretan ERP, provera kontnog plana sa sertifikovanim računovođom, i pilot na pravim
 podacima. Ovo reci sam, pre nego što pitaju.
 
@@ -146,7 +195,16 @@ i automatsko prihvatanje čistih faktura ispod određenog iznosa kad tačnost bu
 5. Kad dobiješ API ključ: `sef-agent ask "Koliko dugujemo dobavljaču Agro Lux do kraja meseca?"` i pogledaj koje je
    alate agent pozvao.
 
+6. Pitaj isto za dva datuma i objasni razliku:
+   `sef-agent rules "Mala firma dobrovoljno ulazi u PDV. Koliko najmanje ostaje?" --date 2026-11-15`, pa isto sa
+   `--date 2027-02-01`.
+
 ## 8. Rečnik
+
+- **RAG**: prvo se nađu odlomci dokumenata, pa model odgovara iz njih.
+- **Embedding**: tekst pretvoren u niz brojeva; slični tekstovi imaju slične brojeve.
+- **BM25**: pretraga po rečima koja ređim rečima daje veću težinu.
+- **Prečišćen tekst**: zakon sa ubačenim svim izmenama, i onim koje tek počinju da važe.
 
 - **SEF**: Sistem elektronskih faktura Ministarstva finansija; obavezan za B2B od 2023.
 - **UBL 2.1**: XML standard za fakture; SEF koristi evropski EN 16931 sa srpskim dodacima (SRBDT).

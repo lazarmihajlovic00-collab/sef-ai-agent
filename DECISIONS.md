@@ -91,3 +91,29 @@ a rejection request, addressed by SEF ID, because a duplicate has the same numbe
 **Trade-offs:** some free-form questions cannot be answered without SQL. The server is for one local user; a shared
 server needs HTTP transport, OAuth and per-user permissions. Every audit row names the actor "mcp", not a person,
 until there is a login.
+
+## D13. Rules are searched in the law itself, and quotes are checked by code (builder design)
+**Question:** How can the agent answer questions about e-invoicing and VAT rules without inventing them?
+**Chosen:** three laws and one rulebook are cut at every article. Search combines keywords (BM25 with Serbian endings
+removed, Cyrillic and Latin treated the same) with embeddings. The model must return a word-for-word quote for every
+source, and code checks that the quote is in that passage. If no quote passes, the answer is "not in the documents".
+**Trade-offs:** a correct answer with a sloppy quote is lost. That is the cheaper mistake: a wrong tax rule costs money,
+a missing one costs a phone call. The vectors sit in one file, because 373 passages do not need a vector database.
+
+## D14. The wording depends on the date, and code decides which one applies (builder design)
+**Question:** The published consolidated laws already contain rules that start on 1 January and 1 July 2027. A plain
+document search presents them as valid today. What prevents that?
+**Chosen:** `rag/corpus/changes.json` lists each changed sentence, the day it starts, the article that sets that day and
+the old words where the amending law states them. The text for the asked date is rebuilt before the model sees it.
+Later rules are shown separately with their start date.
+**Trade-offs:** the list is written by hand from amending law 80/2026 and must be extended at the next amendment;
+`rules-update` names the entries to check. Older versions of the law are not included, so the documents are complete
+only from 1 April 2026. Where the old wording is not public in the sources used, the answer says so.
+
+## D15. Deadlines in code are tied to sentences of the law (builder design)
+**Question:** The 15 + 5 day answer period and the VAT cutoff are constants in code. How does anyone notice when the law
+changes them?
+**Chosen:** each constant is registered with the sentence it comes from (`rag/anchors.py`). `sef-agent rules-update`
+downloads the current text, lists changed articles, names the control whose sentence is gone and exits with an error.
+A test does the same check on the bundled text.
+**Trade-offs:** it detects that a sentence changed, not what the new rule means. A person still has to change the code.

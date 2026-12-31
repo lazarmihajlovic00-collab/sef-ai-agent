@@ -154,7 +154,7 @@ function DeadlinesView({ onOpen }: { onOpen: (id: number) => void }) {
     <section>
       <p className="lead">
         PDV od <b>{rsd(d.vat_that_can_still_enter_its_own_period)}</b> ulazi u prijavu za svoj mesec samo ako se fakture
-        prihvate do <b>{dt(d.next_vat_cutoff)}</b>. Još <b>{rsd(d.vat_already_moved_to_a_later_period)}</b> je već prešlo u
+        prihvate do <b>{dt(d.next_vat_cutoff)}</b> Još <b>{rsd(d.vat_already_moved_to_a_later_period)}</b> je već prešlo u
         kasniji mesec, jer fakture nisu rešene na vreme. Taj PDV nije izgubljen, ali se odbija kasnije.
       </p>
       <div className="table-wrap">
@@ -165,7 +165,7 @@ function DeadlinesView({ onOpen }: { onOpen: (id: number) => void }) {
               <td className="nowrap"><span className={`tag ${r.state === "U_ROKU" ? "" : "danger"}`}>{STATE_LABEL[r.state]}</span></td>
               <td className="nowrap">{r.number}</td><td>{r.supplier}</td><td className="nowrap">{dt(r.respond_by)}</td>
               <td className="nowrap">{dt(r.counts_as_rejected_after)}</td><td className="num">{rsd(r.vat)}</td>
-              <td className="nowrap">{r.vat_period_if_accepted_today ?? "-"}{r.vat_already_moved ? <small className="muted"> (kasni)</small> : null}</td>
+              <td className="nowrap">{r.vat_period_if_accepted_today?.replace(/^(\d+)-(\d+)$/, "$2/$1") ?? "-"}{r.vat_already_moved ? <small className="muted"> (kasni)</small> : null}</td>
               <td>{SUGGESTED[r.suggested]}</td>
             </tr>
           ))}</tbody>
