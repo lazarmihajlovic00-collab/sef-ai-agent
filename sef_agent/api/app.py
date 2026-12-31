@@ -16,7 +16,7 @@ from pydantic import BaseModel
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from .. import audit, llm
+from .. import audit, deadlines, llm
 from ..agent import queries
 from ..db import SessionLocal, init_db
 from ..ingest import pull_from_sef
@@ -161,6 +161,11 @@ def decide_action(action_id: int, body: Decision, s: Session = Depends(db), user
     return {"id": ar.id, "status": ar.status, "decided_by": ar.decided_by}
 
 
+@app.get("/api/deadlines")
+def decision_deadlines(s: Session = Depends(db)):
+    return deadlines.report(s)
+
+
 class ChatIn(BaseModel):
     question: str
     history: list = []
@@ -173,7 +178,8 @@ def chat(body: ChatIn, s: Session = Depends(db), user: str = Depends(current_use
     res = ask(s, body.question, user=user)
     audit.log(s, user, "chat.question", "chat", "-", {"question": body.question,
                                                       "tools": [t["name"] for t in res.tool_calls]})
-    return {"answer": res.answer, "tool_calls": res.tool_calls, "cost_usd": round(res.cost_usd, 5),
+    return {"answer": res.answer, "tool_calls": res.tool_calls, "sources": res.sources,
+            "cost_usd": round(res.cost_usd, 5),
             "latency_ms": res.latency_ms}
 
 

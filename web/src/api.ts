@@ -25,7 +25,18 @@ export type InvoiceDetail = {
 };
 export type AuditRow = { id: number; ts: string; actor: string; event: string; entity: string; entity_id: string; data: Record<string, unknown>; hash: string };
 export type Roi = { auto_share: number; hours_saved: number; net_rsd: number; table: [string, string][] };
-export type ChatReply = { answer: string; tool_calls: { name: string; input: unknown }[]; cost_usd: number; latency_ms: number };
+export type ChatReply = { answer: string; tool_calls: { name: string; input: unknown }[]; sources: Source[]; cost_usd: number; latency_ms: number };
+export type DeadlineRow = {
+  id: number; number: string; supplier: string; issue_date: string; vat: string; status: string; findings: string[];
+  state: "U_ROKU" | "OPOMENA" | "ISTEKAO"; respond_by: string; counts_as_rejected_after: string;
+  suggested: "PRIHVATITI" | "PROVERITI" | "ODBITI"; vat_period_if_accepted_today: string | null; vat_already_moved: boolean;
+};
+export type Deadlines = {
+  as_of: string; undecided: number; by_state: Record<string, number>; to_reject: number; next_vat_cutoff: string;
+  vat_that_can_still_enter_its_own_period: string; vat_already_moved_to_a_later_period: string;
+  rows: DeadlineRow[]; assumptions: string; rules: Source[];
+};
+export type Source = { source: string; quote: string; url: string; version: string; applies_from?: string };
 
 let user = (() => { try { return localStorage.getItem("sef.user") || "ana.petrovic"; } catch { return "ana.petrovic"; } })();
 export const getUser = () => user;
@@ -41,6 +52,7 @@ export const api = {
   summary: () => req<Summary>("/api/summary"),
   invoices: (status?: string) => req<InvoiceRow[]>(`/api/invoices${status ? `?status=${status}` : ""}`),
   invoice: (id: number) => req<InvoiceDetail>(`/api/invoices/${id}`),
+  deadlines: () => req<Deadlines>("/api/deadlines"),
   actions: () => req<Action[]>("/api/actions"),
   decide: (id: number, approve: boolean, comment: string) =>
     req(`/api/actions/${id}/decide`, { method: "POST", body: JSON.stringify({ approve, comment }) }),

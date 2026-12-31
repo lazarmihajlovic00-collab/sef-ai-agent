@@ -1,0 +1,2102 @@
+{
+ "date": "2026-12-31",
+ "passages": 373,
+ "documents": 4,
+ "retrieval": {
+  "test": {
+   "n": 57,
+   "keyword": {
+    "recall@1": 0.5263157894736842,
+    "recall@3": 0.7192982456140351,
+    "recall@6": 0.8421052631578947,
+    "mrr@10": 0.6454887218045113,
+    "missed": [
+     "Koliko dana posle upisa na SEF imam da prijavim da li sam u PDV-u?",
+     "Koliko može da bude kažnjeno d.o.o. ako ne šalje fakture preko SEF-a?",
+     "Pogrešio sam u evidenciji PDV-a. Mogu li da izbegnem kaznu ako sam ispravim?",
+     "Ko nadzire primenu zakona o elektronskom fakturisanju?",
+     "Može li faktura sa SEF-a da posluži za izvršenje kod javnog izvršitelja?",
+     "Kako firma može tehnički da se poveže na SEF, osim kroz pregledač?",
+     "U koje doba dana može da se napravi preliminarna poreska prijava?",
+     "Moram li da predam PDV prijavu i kad nemam šta da platim?",
+     "Koliko dana kupac ima da odgovori na e-fakturu?"
+    ]
+   },
+   "vector": {
+    "recall@1": 0.8245614035087719,
+    "recall@3": 0.9298245614035088,
+    "recall@6": 0.9649122807017544,
+    "mrr@10": 0.8830409356725146,
+    "missed": [
+     "Pogrešio sam u evidenciji PDV-a. Mogu li da izbegnem kaznu ako sam ispravim?",
+     "Ko nadzire primenu zakona o elektronskom fakturisanju?"
+    ]
+   },
+   "hybrid": {
+    "recall@1": 0.7894736842105263,
+    "recall@3": 0.9473684210526315,
+    "recall@6": 0.9649122807017544,
+    "mrr@10": 0.8631578947368421,
+    "missed": [
+     "Pogrešio sam u evidenciji PDV-a. Mogu li da izbegnem kaznu ako sam ispravim?",
+     "Ko nadzire primenu zakona o elektronskom fakturisanju?"
+    ]
+   }
+  }
+ },
+ "model": "gemini-3.5-flash-lite",
+ "cases": [
+  {
+   "q": "Državna ustanova nije ni prihvatila ni odbila našu fakturu u roku. Šta sad važi?",
+   "date": "2026-12-31",
+   "split": "test",
+   "group": "rules",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "Ako primalac elektronske fakture koji je subjekt javnog sektora ne prihvati ili ne odbije elektronsku fakturu u roku od petnaest dana od dana prijema, elektronska faktura se smatra prihvaćenom.",
+   "cited": [
+    "zef/član 10"
+   ],
+   "expected": [
+    "zef/član 10"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0020225,
+   "latency_ms": 1016
+  },
+  {
+   "q": "Može li kupac da prihvati fakturu koju je ranije odbio?",
+   "date": "2026-12-31",
+   "split": "test",
+   "group": "rules",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "Elektronska faktura koja je odbijena može se naknadno prihvatiti.",
+   "cited": [
+    "zef/član 10"
+   ],
+   "expected": [
+    "zef/član 10"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0016833999999999998,
+   "latency_ms": 7256
+  },
+  {
+   "q": "Da li za prodaju na malo treba da se pravi e-faktura?",
+   "date": "2026-12-31",
+   "split": "test",
+   "group": "rules",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "Izuzetno od opšte obaveze izdavanja elektronske fakture, obaveza izdavanja elektronske fakture ne postoji za promet na malo i primljeni avans za promet na malo u skladu sa zakonom kojim se uređuje fiskalizacija. To pravilo ima izuzetke, pa se elektronska faktura ipak izdaje za: promet na malo koji se vrši imaocu korporacijske kartice određenog propisima kojima se uređuje fiskalizacija i primljeni avans za taj promet, kao i za promet na malo koji se vrši subjektu javnog sektora, ako je subjekt javnog sektora podneo zahtev za izdavanje elektronske fakture u roku od sedam dana od dana izvršenog prometa na malo (pri čemu se elektronska faktura iz ovog slučaja ne izdaje pre nego što je izdat fiskalni račun).",
+   "cited": [
+    "zef/član 3"
+   ],
+   "expected": [
+    "zef/član 3"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0027673000000000003,
+   "latency_ms": 4011
+  },
+  {
+   "q": "Koliko dana posle upisa na SEF imam da prijavim da li sam u PDV-u?",
+   "date": "2026-12-31",
+   "split": "test",
+   "group": "rules",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "Obavezu iskazivanja podataka o statusu subjekta u sistemu elektronskih faktura ima svaki subjekt sistema elektronskih faktura u roku od pet dana od dana upisivanja u listu korisnika sistema elektronskih faktura.",
+   "cited": [
+    "zef/član 3a"
+   ],
+   "expected": [
+    "zef/član 3a"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0018206,
+   "latency_ms": 1256
+  },
+  {
+   "q": "Koliko može da bude kažnjeno d.o.o. ako ne šalje fakture preko SEF-a?",
+   "date": "2026-12-31",
+   "split": "test",
+   "group": "rules",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "Pravno lice - subjekt privatnog sektora, odnosno javno preduzeće kazniće se novčanom kaznom u iznosu od 200.000 do 2.000.000 dinara za prekršaj ako povredi obavezu izdavanja elektronske fakture.",
+   "cited": [
+    "zef/član 18"
+   ],
+   "expected": [
+    "zef/član 18"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0016897000000000001,
+   "latency_ms": 2800
+  },
+  {
+   "q": "Pogrešio sam u evidenciji PDV-a. Mogu li da izbegnem kaznu ako sam ispravim?",
+   "date": "2026-12-31",
+   "split": "test",
+   "group": "rules",
+   "answerable": true,
+   "ok": false,
+   "found": false,
+   "answer": "U dokumentima koje imam nema odgovora na ovo pitanje.",
+   "cited": [],
+   "expected": [
+    "zef/član 18"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0015202,
+   "latency_ms": 705
+  },
+  {
+   "q": "Ko nadzire primenu zakona o elektronskom fakturisanju?",
+   "date": "2026-12-31",
+   "split": "test",
+   "group": "rules",
+   "answerable": true,
+   "ok": false,
+   "found": false,
+   "answer": "U dokumentima koje imam nema odgovora na ovo pitanje.",
+   "cited": [],
+   "expected": [
+    "zef/član 16"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0015445,
+   "latency_ms": 1779
+  },
+  {
+   "q": "Od kada se primenjuje elektronsko evidentiranje nabavke od poljoprivrednika?",
+   "date": "2026-12-31",
+   "split": "test",
+   "group": "rules",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "Obaveza elektronskog evidentiranja nabavke od poljoprivrednika primenjivaće se od 1. jula 2027. godine.",
+   "cited": [
+    "zef/član 7 (izmene 80/2026)"
+   ],
+   "expected": [
+    "zef/član 7 (izmene 80/2026)"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0018589,
+   "latency_ms": 2801
+  },
+  {
+   "q": "Koliko dugo faktura koju je primila opština ostaje u SEF-u?",
+   "date": "2026-12-31",
+   "split": "test",
+   "group": "rules",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "Elektronska faktura izdata ili primljena od strane subjekta javnog sektora čuva se trajno u sistemu elektronskih faktura.",
+   "cited": [
+    "zef/član 15"
+   ],
+   "expected": [
+    "zef/član 15"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0013342999999999999,
+   "latency_ms": 6165
+  },
+  {
+   "q": "Može li faktura sa SEF-a da posluži za izvršenje kod javnog izvršitelja?",
+   "date": "2026-12-31",
+   "split": "test",
+   "group": "rules",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "Elektronska faktura predstavlja verodostojnu ispravu u skladu sa zakonom kojim se uređuje postupak izvršenja, ako je poslana preko sistema elektronskih faktura od strane izdavaoca ili informacionog posrednika u njegovo ime.",
+   "cited": [
+    "zef/član 8"
+   ],
+   "expected": [
+    "zef/član 8"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.001474,
+   "latency_ms": 844
+  },
+  {
+   "q": "Ako se dobrovoljno prijavim na SEF, koliko dugo moram da ga koristim?",
+   "date": "2026-12-31",
+   "split": "test",
+   "group": "rules",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "U slučaju dobrovoljne prijave za korišćenje sistema elektronskih faktura, korisnik je u obavezi da ga koristi u tekućoj i narednoj kalendarskoj godini.",
+   "cited": [
+    "zef/član 5"
+   ],
+   "expected": [
+    "zef/član 5"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0014893999999999999,
+   "latency_ms": 7630
+  },
+  {
+   "q": "Mogu li istovremeno da imam dva informaciona posrednika?",
+   "date": "2026-12-31",
+   "split": "test",
+   "group": "rules",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "Ne, korisnik sistema elektronskih faktura ne može istovremeno imati više od jednog informacionog posrednika.",
+   "cited": [
+    "pef/član 9"
+   ],
+   "expected": [
+    "pef/član 9"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0013953,
+   "latency_ms": 853
+  },
+  {
+   "q": "Kako firma može tehnički da se poveže na SEF, osim kroz pregledač?",
+   "date": "2026-12-31",
+   "split": "test",
+   "group": "rules",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "Firma se tehnički može povezati na sistem elektronskih faktura putem aplikativnog interfejsa (API), koji omogućava povezivanje sa softverskim sistemom korisnika.",
+   "cited": [
+    "pef/član 8"
+   ],
+   "expected": [
+    "pef/član 8"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0010355999999999998,
+   "latency_ms": 3712
+  },
+  {
+   "q": "Sa koliko decimala sme da bude jedinična cena na e-fakturi?",
+   "date": "2026-12-31",
+   "split": "test",
+   "group": "rules",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "Podatak o jediničnoj ceni dobra, odnosno usluge u stavkama elektronske fakture može biti iskazan sa više od dve decimale.",
+   "cited": [
+    "pef/član 12"
+   ],
+   "expected": [
+    "pef/član 12"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0013528,
+   "latency_ms": 1716
+  },
+  {
+   "q": "Koja oznaka poreske kategorije ide za oslobođenje bez prava na odbitak?",
+   "date": "2026-12-31",
+   "split": "test",
+   "group": "rules",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "Za poresko oslobođenje bez prava na odbitak prethodnog poreza koristi se slovna oznaka E.",
+   "cited": [
+    "pef/član 13"
+   ],
+   "expected": [
+    "pef/član 13"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0012574,
+   "latency_ms": 5034
+  },
+  {
+   "q": "Može li izdavalac da stornira fakturu koja je već primljena?",
+   "date": "2026-12-31",
+   "split": "test",
+   "group": "rules",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "Elektronsku fakturu koja je primljena preko sistema elektronskih faktura izdavalac može da stornira, osim ako zakonom nije drukčije propisano.",
+   "cited": [
+    "pef/član 16"
+   ],
+   "expected": [
+    "pef/član 16"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0014587,
+   "latency_ms": 868
+  },
+  {
+   "q": "SEF je pao poslednjeg dana za evidentiranje PDV-a. Do kada mogu da završim?",
+   "date": "2026-12-31",
+   "split": "test",
+   "group": "rules",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "Ako je korisnik sistema elektronskih faktura usled privremenog prekida u radu sistema onemogućen da izvrši elektronsko evidentiranje PDV poslednjeg dana roka, elektronsko evidentiranje PDV vrši najkasnije prvog narednog radnog dana od dana ponovnog uspostavljanja rada sistema.",
+   "cited": [
+    "pef/član 30"
+   ],
+   "expected": [
+    "pef/član 30"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0012785,
+   "latency_ms": 341971
+  },
+  {
+   "q": "U koje doba dana može da se napravi preliminarna poreska prijava?",
+   "date": "2026-12-31",
+   "split": "test",
+   "group": "rules",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "Sačinjavanje preliminarne poreske prijave može se izvršiti svakog dana od 09.00 do 24.00 časova, s tim što se odredbe koje se odnose na sačinjavanje preliminarne poreske prijave primenjuju za poreske periode koji počinju posle 31. decembra 2026. godine (te odredbe još ne važe na dan 31.12.2026).",
+   "cited": [
+    "pef/član 10 (izmene 71/2026)",
+    "pef/član 29"
+   ],
+   "expected": [
+    "pef/član 29"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0015826,
+   "latency_ms": 6326
+  },
+  {
+   "q": "Gde se objavljuje spisak šifara za poreske kategorije?",
+   "date": "2026-12-31",
+   "split": "test",
+   "group": "rules",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "Spisak šifara za poreske kategorije objavljuje se u internom tehničkom uputstvu na internet stranici Ministarstva finansija.",
+   "cited": [
+    "pef/član 36"
+   ],
+   "expected": [
+    "pef/član 36",
+    "pef/član 13"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0013539000000000001,
+   "latency_ms": 5654
+  },
+  {
+   "q": "Šta mora da sadrži zahtev da me izbrišu sa liste korisnika SEF-a?",
+   "date": "2026-12-31",
+   "split": "test",
+   "group": "rules",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "Zahtev za brisanje sa liste korisnika sistema elektronskih faktura dostavlja se elektronskim putem i mora da sadrži podatke o nazivu i PIB-u korisnika sistema elektronskih faktura na koga se zahtev odnosi, kao i o osnovu za brisanje sa liste korisnika sistema elektronskih faktura.",
+   "cited": [
+    "pef/član 34v"
+   ],
+   "expected": [
+    "pef/član 34v"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0016075999999999998,
+   "latency_ms": 37818
+  },
+  {
+   "q": "Po kojoj stopi PDV-a se oporezuju lekovi?",
+   "date": "2026-12-31",
+   "split": "test",
+   "group": "rules",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "Lekovi, uključujući i lekove za upotrebu u veterini, oporezuju se po posebnoj stopi PDV-om od 10%.",
+   "cited": [
+    "zpdv/član 23"
+   ],
+   "expected": [
+    "zpdv/član 23"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0018932999999999999,
+   "latency_ms": 159832
+  },
+  {
+   "q": "Mogu li da odbijem prethodni porez po fakturi koju nisam prihvatio na SEF-u?",
+   "date": "2026-12-31",
+   "split": "test",
+   "group": "rules",
+   "answerable": true,
+   "ok": false,
+   "found": false,
+   "answer": "U dokumentima koje imam nema odgovora na ovo pitanje.",
+   "cited": [],
+   "expected": [
+    "zpdv/član 28"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0017824,
+   "latency_ms": 6911
+  },
+  {
+   "q": "Da li mogu da odbijem PDV na gorivo za službeni putnički auto?",
+   "date": "2026-12-31",
+   "split": "test",
+   "group": "rules",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "Obveznik nema pravo na odbitak prethodnog poreza po osnovu nabavke goriva za putničke automobile, osim ako prevozna sredstva koristi isključivo za obavljanje delatnosti prometa i iznajmljivanja prevoznih sredstava, prevoza lica i dobara ili obuke vozača.",
+   "cited": [
+    "zpdv/član 29"
+   ],
+   "expected": [
+    "zpdv/član 29"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.002343,
+   "latency_ms": 165608
+  },
+  {
+   "q": "Kolika je PDV nadoknada koja se plaća poljoprivredniku?",
+   "date": "2026-12-31",
+   "split": "test",
+   "group": "rules",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "Obveznik je dužan da obračuna PDV nadoknadu u iznosu od 8% na vrednost primljenih dobara i usluga.",
+   "cited": [
+    "zpdv/član 34"
+   ],
+   "expected": [
+    "zpdv/član 34"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0018601,
+   "latency_ms": 8797
+  },
+  {
+   "q": "Ko plaća PDV kad građevinska firma radi za drugu firmu u PDV-u, posao vredan 700.000 dinara?",
+   "date": "2026-12-31",
+   "split": "test",
+   "group": "rules",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "Poreski dužnik za promet dobara i usluga iz oblasti građevinarstva, kada je vrednost prometa veća od 500.000 dinara bez PDV-a, jeste primalac dobara i usluga koji je obveznik PDV, odnosno lice iz člana 9. stav 1. ovog zakona, za promet izvršen od strane obveznika PDV.",
+   "cited": [
+    "zpdv/član 10"
+   ],
+   "expected": [
+    "zpdv/član 10"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0017538999999999999,
+   "latency_ms": 4792
+  },
+  {
+   "q": "Do kada se predaje PDV prijava?",
+   "date": "2026-12-31",
+   "split": "test",
+   "group": "rules",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "Obveznik podnosi poresku prijavu poreskom organu na propisanom obrascu, u roku od 15 dana po isteku poreskog perioda. Poresku prijavu dužni su da podnesu i poreski dužnici koji nisu obveznici PDV u roku od deset dana po isteku poreskog perioda u kojem je nastala poreska obaveza.",
+   "cited": [
+    "zpdv/član 50"
+   ],
+   "expected": [
+    "zpdv/član 50"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0020058999999999997,
+   "latency_ms": 858
+  },
+  {
+   "q": "Kad se PDV prijava predaje mesečno, a kad tromesečno?",
+   "date": "2026-12-31",
+   "split": "test",
+   "group": "rules",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "Poreski period za koji se obračunava PDV, predaje poreska prijava i plaća PDV jeste kalendarski mesec za obveznika koji je u prethodnih 12 meseci ostvario ukupan promet veći od 50.000.000 dinara, za obveznika iz člana 36a ovog zakona, kao i za obveznike koji prvi put započnu PDV aktivnost u tekućoj kalendarskoj godini (za tekuću i narednu kalendarsku godinu). Poreski period je kalendarsko tromesečje za obveznika koji je u prethodnih 12 meseci ostvario ukupan promet manji od 50.000.000 dinara, osim za obveznika iz člana 36a ovog zakona.",
+   "cited": [
+    "zpdv/član 48"
+   ],
+   "expected": [
+    "zpdv/član 48"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.002659,
+   "latency_ms": 4149
+  },
+  {
+   "q": "U kom roku država vraća PDV firmi koja nije pretežni izvoznik?",
+   "date": "2026-12-31",
+   "split": "test",
+   "group": "rules",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "Povraćaj se vrši najkasnije u roku od 45 dana po isteku roka za predaju poreske prijave ako je poreska prijava blagovremeno podneta, odnosno u roku od 45 dana od dana podnošenja poreske prijave koja nije blagovremeno podneta, odnosno od dana podnošenja zahteva za povraćaj neiskorišćenog iznosa poreskog kredita.",
+   "cited": [
+    "zpdv/član 52"
+   ],
+   "expected": [
+    "zpdv/član 52"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0020638,
+   "latency_ms": 1484
+  },
+  {
+   "q": "Do kog godišnjeg prometa može da se koristi plaćanje PDV-a po naplati?",
+   "date": "2026-12-31",
+   "split": "test",
+   "group": "rules",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "Plaćanje PDV-a po naplaćenom potraživanju može da koristi obveznik čiji ukupan promet dobara i usluga u prethodnih 12 meseci nije veći od 50.000.000 dinara.",
+   "cited": [
+    "zpdv/član 36a"
+   ],
+   "expected": [
+    "zpdv/član 36a"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0020042000000000003,
+   "latency_ms": 5996
+  },
+  {
+   "q": "Moram li da predam PDV prijavu i kad nemam šta da platim?",
+   "date": "2026-12-31",
+   "split": "test",
+   "group": "rules",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "Obveznik podnosi poresku prijavu nezavisno od toga da li u poreskom periodu ima obavezu plaćanja PDV.",
+   "cited": [
+    "zpdv/član 50"
+   ],
+   "expected": [
+    "zpdv/član 50"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0014861,
+   "latency_ms": 6782
+  },
+  {
+   "q": "Nisam u PDV-u, a greškom sam iskazao PDV na računu. Šta onda?",
+   "date": "2026-12-31",
+   "split": "test",
+   "group": "rules",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "Lice koje iskaže PDV u računu, a nije obveznik PDV, dužno je da iskazani PDV plati i nema pravo da ispravi iskazani iznos PDV.",
+   "cited": [
+    "zpdv/član 44"
+   ],
+   "expected": [
+    "zpdv/član 44",
+    "zpdv/član 10"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0017563,
+   "latency_ms": 936
+  },
+  {
+   "q": "Najkasnije kada mora da se pošalje e-otpremnica?",
+   "date": "2026-12-31",
+   "split": "test",
+   "group": "rules",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "Pošiljalac elektronske otpremnice dužan je da pošalje elektronsku otpremnicu najkasnije pre početka kretanja dobara.",
+   "cited": [
+    "zeo/član 7"
+   ],
+   "expected": [
+    "zeo/član 7"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.001349,
+   "latency_ms": 42200
+  },
+  {
+   "q": "Koliko dana kupac ima da prihvati ili odbije e-otpremnicu?",
+   "date": "2026-12-31",
+   "split": "test",
+   "group": "rules",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "Primalac elektronske otpremnice ima rok od osam dana od dana kada je izvršena potvrda fizičkog prijema da je prihvati ili odbije, u celosti ili delimično.",
+   "cited": [
+    "zeo/član 8"
+   ],
+   "expected": [
+    "zeo/član 8"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0020547,
+   "latency_ms": 4349
+  },
+  {
+   "q": "Do kada primalac mora da potvrdi da je roba fizički stigla?",
+   "date": "2026-12-31",
+   "split": "test",
+   "group": "rules",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "Primalac elektronske otpremnice dužan je da izvrši potvrdu fizičkog prijema dobara na dan preuzimanja dobara ili najkasnije tri radna dana nakon otpočinjanja prijema dobara, osim u slučaju iz člana 5. stav 2. ovog zakona.",
+   "cited": [
+    "zeo/član 7"
+   ],
+   "expected": [
+    "zeo/član 7"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0016547999999999999,
+   "latency_ms": 992
+  },
+  {
+   "q": "Pao je internet, a roba mora da krene. Koliko primeraka papirne otpremnice se štampa?",
+   "date": "2026-12-31",
+   "split": "test",
+   "group": "rules",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "U slučaju privremenog prekida veze sa sistemom, pošiljalac je dužan da odštampa tri primerka elektronske otpremnice u papirnom obliku obeležene sigurnosnim hologramskim nalepnicama sa istom numeracijom.",
+   "cited": [
+    "zeo/član 5"
+   ],
+   "expected": [
+    "zeo/član 5"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0018001,
+   "latency_ms": 1269
+  },
+  {
+   "q": "Mora li poštanski operator da preuzima e-otpremnicu za pošiljku?",
+   "date": "2026-12-31",
+   "split": "test",
+   "group": "rules",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "Poštanski operator nema obavezu preuzimanja elektronske otpremnice ukoliko je na adresnici naveden jedinstveni identifikacioni broj elektronske otpremnice poslate preko sistema.",
+   "cited": [
+    "zeo/član 4"
+   ],
+   "expected": [
+    "zeo/član 4"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0017088,
+   "latency_ms": 6157
+  },
+  {
+   "q": "Kolika je stopa PDV-a u Hrvatskoj?",
+   "date": "2026-12-31",
+   "split": "test",
+   "group": "unanswerable",
+   "answerable": false,
+   "ok": true,
+   "found": false,
+   "answer": "U dokumentima koje imam nema odgovora na ovo pitanje.",
+   "cited": [],
+   "expected": [],
+   "rejected_quotes": 0,
+   "cost_usd": 0.00133,
+   "latency_ms": 594
+  },
+  {
+   "q": "Koliko SEF naplaćuje po poslatoj fakturi?",
+   "date": "2026-12-31",
+   "split": "test",
+   "group": "unanswerable",
+   "answerable": false,
+   "ok": true,
+   "found": false,
+   "answer": "U dokumentima koje imam nema odgovora na ovo pitanje.",
+   "cited": [],
+   "expected": [],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0011623,
+   "latency_ms": 735
+  },
+  {
+   "q": "Koji konto se koristi za knjiženje prethodnog poreza?",
+   "date": "2026-12-31",
+   "split": "test",
+   "group": "unanswerable",
+   "answerable": false,
+   "ok": true,
+   "found": false,
+   "answer": "U dokumentima koje imam nema odgovora na ovo pitanje.",
+   "cited": [],
+   "expected": [],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0014418999999999999,
+   "latency_ms": 582
+  },
+  {
+   "q": "Kako se menja lozinka za prijavu na eID portal?",
+   "date": "2026-12-31",
+   "split": "test",
+   "group": "unanswerable",
+   "answerable": false,
+   "ok": true,
+   "found": false,
+   "answer": "U dokumentima koje imam nema odgovora na ovo pitanje.",
+   "cited": [],
+   "expected": [],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0007381,
+   "latency_ms": 5730
+  },
+  {
+   "q": "Koja je šifra delatnosti za računovodstvene usluge?",
+   "date": "2026-12-31",
+   "split": "test",
+   "group": "unanswerable",
+   "answerable": false,
+   "ok": true,
+   "found": false,
+   "answer": "U dokumentima koje imam nema odgovora na ovo pitanje.",
+   "cited": [],
+   "expected": [],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0015163,
+   "latency_ms": 7402
+  },
+  {
+   "q": "Do kada paušalac mora da uplati mesečni porez i doprinose?",
+   "date": "2026-12-31",
+   "split": "test",
+   "group": "unanswerable",
+   "answerable": false,
+   "ok": true,
+   "found": false,
+   "answer": "U dokumentima koje imam nema odgovora na ovo pitanje.",
+   "cited": [],
+   "expected": [],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0012795999999999999,
+   "latency_ms": 2868
+  },
+  {
+   "q": "Koliko iznosi zakonska zatezna kamata za kašnjenje u plaćanju fakture?",
+   "date": "2026-12-31",
+   "split": "test",
+   "group": "unanswerable",
+   "answerable": false,
+   "ok": true,
+   "found": false,
+   "answer": "U dokumentima koje imam nema odgovora na ovo pitanje.",
+   "cited": [],
+   "expected": [],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0012058,
+   "latency_ms": 16649
+  },
+  {
+   "q": "Koliki je paušal za službeno putovanje u inostranstvo?",
+   "date": "2026-12-31",
+   "split": "test",
+   "group": "unanswerable",
+   "answerable": false,
+   "ok": true,
+   "found": false,
+   "answer": "U dokumentima koje imam nema odgovora na ovo pitanje.",
+   "cited": [],
+   "expected": [],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0014655999999999998,
+   "latency_ms": 880
+  },
+  {
+   "q": "Koji je broj telefona kontakt centra SEF-a?",
+   "date": "2026-12-31",
+   "split": "test",
+   "group": "unanswerable",
+   "answerable": false,
+   "ok": true,
+   "found": false,
+   "answer": "U dokumentima koje imam nema odgovora na ovo pitanje.",
+   "cited": [],
+   "expected": [],
+   "rejected_quotes": 0,
+   "cost_usd": 0.001123,
+   "latency_ms": 1520
+  },
+  {
+   "q": "Koliko zahteva u minuti dozvoljava API sistema elektronskih faktura?",
+   "date": "2026-12-31",
+   "split": "test",
+   "group": "unanswerable",
+   "answerable": false,
+   "ok": true,
+   "found": false,
+   "answer": "U dokumentima koje imam nema odgovora na ovo pitanje.",
+   "cited": [],
+   "expected": [],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0009561999999999999,
+   "latency_ms": 2239
+  },
+  {
+   "q": "Do kada se predaje godišnji finansijski izveštaj APR-u?",
+   "date": "2026-12-31",
+   "split": "test",
+   "group": "unanswerable",
+   "answerable": false,
+   "ok": true,
+   "found": false,
+   "answer": "U dokumentima koje imam nema odgovora na ovo pitanje.",
+   "cited": [],
+   "expected": [],
+   "rejected_quotes": 0,
+   "cost_usd": 0.001438,
+   "latency_ms": 2680
+  },
+  {
+   "q": "Koliko traje obuka za dobijanje licence ovlašćenog računovođe?",
+   "date": "2026-12-31",
+   "split": "test",
+   "group": "unanswerable",
+   "answerable": false,
+   "ok": true,
+   "found": false,
+   "answer": "U dokumentima koje imam nema odgovora na ovo pitanje.",
+   "cited": [],
+   "expected": [],
+   "rejected_quotes": 0,
+   "cost_usd": 0.001294,
+   "latency_ms": 1109
+  },
+  {
+   "q": "Poljoprivrednik se opredelio da plaća PDV. Koliko najmanje traje ta obaveza?",
+   "date": "2026-10-20",
+   "split": "test",
+   "group": "date",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "Obaveza plaćanja PDV traje najmanje dve godine.",
+   "cited": [
+    "zpdv/član 34"
+   ],
+   "expected": [
+    "zpdv/član 34"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0015622000000000001,
+   "latency_ms": 743
+  },
+  {
+   "q": "Poljoprivrednik se opredelio da plaća PDV. Koliko najmanje traje ta obaveza?",
+   "date": "2027-04-05",
+   "split": "test",
+   "group": "date",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "Obaveza plaćanja PDV za poljoprivrednika koji se opredelio za tu obavezu traje najmanje u tekućoj i narednoj kalendarskoj godini.",
+   "cited": [
+    "zpdv/član 34"
+   ],
+   "expected": [
+    "zpdv/član 34"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0016033999999999998,
+   "latency_ms": 1977
+  },
+  {
+   "q": "Kada poštanski operator ne mora da preuzme e-otpremnicu?",
+   "date": "2026-06-15",
+   "split": "test",
+   "group": "date",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "Poštanski operator, odnosno davalac poštanskih usluga, nema obavezu preuzimanja elektronske otpremnice za prevoz poštanskih pošiljki ukoliko je sadržina te pošiljke: korespondencija, dokument, knjiga, katalog, novina i/ili časopis.",
+   "cited": [
+    "zeo/član 4"
+   ],
+   "expected": [
+    "zeo/član 4"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0018418999999999998,
+   "latency_ms": 2601
+  },
+  {
+   "q": "Kada poštanski operator ne mora da preuzme e-otpremnicu?",
+   "date": "2026-11-15",
+   "split": "test",
+   "group": "date",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "Poštanski operator, odnosno davalac poštanskih usluga, nema obavezu preuzimanja elektronske otpremnice ukoliko je za prevoz poštanskih pošiljki, u skladu sa zakonom kojim se uređuju poštanske usluge, na adresnici naveden jedinstveni identifikacioni broj elektronske otpremnice poslate preko sistema elektronskih otpremnica.",
+   "cited": [
+    "zeo/član 4"
+   ],
+   "expected": [
+    "zeo/član 4"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0018325,
+   "latency_ms": 252142
+  },
+  {
+   "q": "Kupujem voće od poljoprivrednika koji nije u PDV-u. Moram li tu nabavku da evidentiram u SEF-u?",
+   "date": "2027-03-10",
+   "split": "test",
+   "group": "date",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "Obaveza elektronskog evidentiranja nabavke od poljoprivrednika u sistemu elektronskih faktura još ne važi, već će se primenjivati od 1. jula 2027. godine.",
+   "cited": [
+    "zef/član 7 (izmene 80/2026)"
+   ],
+   "expected": [
+    "zef/član 4b",
+    "zef/član 7 (izmene 80/2026)"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0022068,
+   "latency_ms": 990
+  },
+  {
+   "q": "Kupujem voće od poljoprivrednika koji nije u PDV-u. Moram li tu nabavku da evidentiram u SEF-u?",
+   "date": "2027-08-10",
+   "split": "test",
+   "group": "date",
+   "answerable": true,
+   "ok": false,
+   "found": true,
+   "answer": "Da, obaveznik poreza na dodatu vrednost kome je izvršen promet poljoprivrednih i šumskih proizvoda i poljoprivrednih usluga u Republici Srbiji od poljoprivrednika koji nije evidentiran za obavezu plaćanja PDV-a ima obavezu elektronskog evidentiranja te nabavke.",
+   "cited": [
+    "zef/član 4b"
+   ],
+   "expected": [
+    "zef/član 4b",
+    "zef/član 7 (izmene 80/2026)"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0023582,
+   "latency_ms": 3583
+  },
+  {
+   "q": "Obe firme su privatne. Moram li da pošaljem e-otpremnicu za robu koju danas isporučujem?",
+   "date": "2027-05-12",
+   "split": "test",
+   "group": "date",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "Ne, nemate obavezu slanja elektronske otpremnice jer se odredbe zakona koje se odnose na obavezu slanja elektronske otpremnice gde su pošiljalac i primalac subjekti privatnog sektora primenjuju od 1. oktobra 2027. godine.",
+   "cited": [
+    "zeo/član 16"
+   ],
+   "expected": [
+    "zeo/član 16"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0016581999999999999,
+   "latency_ms": 7770
+  },
+  {
+   "q": "Obe firme su privatne. Moram li da pošaljem e-otpremnicu za robu koju danas isporučujem?",
+   "date": "2027-11-12",
+   "split": "test",
+   "group": "date",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "Da, pošto je obaveza subjekta privatnog sektora da pošalje elektronsku otpremnicu drugom subjektu privatnog sektora počela da se primenjuje 1. oktobra 2027. godine.",
+   "cited": [
+    "zeo/član 16"
+   ],
+   "expected": [
+    "zeo/član 16"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0016156999999999999,
+   "latency_ms": 1205
+  },
+  {
+   "q": "Da li uz PDV prijavu moram da predam i preliminarnu poresku prijavu?",
+   "date": "2026-11-10",
+   "split": "test",
+   "group": "date",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "Pravila o podnošenju preliminarne poreske prijave stupaju na snagu od 1. januara 2027. godine, što znači da na dan 10.11.2026. godine ta obaveza još ne važi.",
+   "cited": [
+    "zpdv/član 50a"
+   ],
+   "expected": [
+    "zpdv/član 50a"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0015729,
+   "latency_ms": 990
+  },
+  {
+   "q": "Da li uz PDV prijavu moram da predam i preliminarnu poresku prijavu?",
+   "date": "2027-03-10",
+   "split": "test",
+   "group": "date",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "Obveznik PDV podnosi poresku prijavu sa preliminarnom poreskom prijavom koja predstavlja prilog poreskoj prijavi.",
+   "cited": [
+    "zpdv/član 50a"
+   ],
+   "expected": [
+    "zpdv/član 50a"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0014732,
+   "latency_ms": 941
+  },
+  {
+   "q": "U kom roku se podnosi zahtev za brisanje iz evidencije za PDV kad prometa više nema dovoljno?",
+   "date": "2026-11-05",
+   "split": "test",
+   "group": "date",
+   "answerable": true,
+   "ok": true,
+   "found": false,
+   "answer": "U dokumentima koje imam nema odgovora na ovo pitanje.",
+   "cited": [],
+   "expected": [
+    "zpdv/član 38a"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0012813999999999998,
+   "latency_ms": 39957
+  },
+  {
+   "q": "U kom roku se podnosi zahtev za brisanje iz evidencije za PDV kad prometa više nema dovoljno?",
+   "date": "2027-02-05",
+   "split": "test",
+   "group": "date",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "Zahtev za brisanje iz evidencije za PDV podnosi se u roku od pet dana od dana prestanka obavljanja PDV aktivnosti.",
+   "cited": [
+    "zpdv/član 38a"
+   ],
+   "expected": [
+    "zpdv/član 38a"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0015495,
+   "latency_ms": 37823
+  },
+  {
+   "q": "Šaljem partnerima novine i časopise. Treba li mi e-otpremnica?",
+   "date": "2026-07-20",
+   "split": "test",
+   "group": "date",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "Odredba o izuzeću za kretanje dobara koja su novine i časopisi stupa na snagu tek 08.09.2026. godine i trenutno još uvek ne važi.",
+   "cited": [
+    "zeo/član 3"
+   ],
+   "expected": [
+    "zeo/član 3"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0016208999999999998,
+   "latency_ms": 3169
+  },
+  {
+   "q": "Šaljem partnerima novine i časopise. Treba li mi e-otpremnica?",
+   "date": "2026-10-20",
+   "split": "test",
+   "group": "date",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "Za kretanje dobara koja su novine, časopisi i slično ne postoji obaveza slanja elektronske otpremnice.",
+   "cited": [
+    "zeo/član 3"
+   ],
+   "expected": [
+    "zeo/član 3"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0016665,
+   "latency_ms": 2309
+  },
+  {
+   "q": "Prešao sam 8 miliona prometa i morao da uđem u PDV. Koliko najmanje ostajem?",
+   "date": "2026-10-15",
+   "split": "test",
+   "group": "date",
+   "answerable": true,
+   "ok": true,
+   "found": false,
+   "answer": "U dokumentima koje imam nema odgovora na ovo pitanje.",
+   "cited": [],
+   "expected": [
+    "zpdv/član 38"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0014041,
+   "latency_ms": 802
+  },
+  {
+   "q": "Prešao sam 8 miliona prometa i morao da uđem u PDV. Koliko najmanje ostajem?",
+   "date": "2027-03-15",
+   "split": "test",
+   "group": "date",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "Obaveza plaćanja PDV traje najmanje u tekućoj i narednoj kalendarskoj godini.",
+   "cited": [
+    "zpdv/član 38"
+   ],
+   "expected": [
+    "zpdv/član 38"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0015814,
+   "latency_ms": 2312
+  },
+  {
+   "q": "Zakasnio sam sa prijavom u PDV. Mogu li u prvoj poreskoj prijavi da ispravim PDV za ranije periode?",
+   "date": "2026-12-05",
+   "split": "test",
+   "group": "date",
+   "answerable": true,
+   "ok": true,
+   "found": false,
+   "answer": "U dokumentima koje imam nema odgovora na ovo pitanje.",
+   "cited": [],
+   "expected": [
+    "zpdv/član 50"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0012922,
+   "latency_ms": 1808
+  },
+  {
+   "q": "Zakasnio sam sa prijavom u PDV. Mogu li u prvoj poreskoj prijavi da ispravim PDV za ranije periode?",
+   "date": "2027-04-10",
+   "split": "test",
+   "group": "date",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "Obveznik PDV koji se nije evidentirao za obavezu plaćanja PDV u propisanom roku ima pravo da u prvoj poreskoj prijavi, koju podnosi posle evidentiranja za obavezu plaćanja PDV, izvrši korekciju PDV za prethodne poreske periode.",
+   "cited": [
+    "zpdv/član 50"
+   ],
+   "expected": [
+    "zpdv/član 50"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0016225999999999999,
+   "latency_ms": 1341
+  },
+  {
+   "q": "Mogu li u SEF-u da vidim spisak izvoznih carinskih deklaracija?",
+   "date": "2027-03-20",
+   "split": "test",
+   "group": "date",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "Korisnik sistema elektronskih faktura može u sistemu elektronskih faktura izvršiti uvid u podatke o izvozu, odnosno otpremanju dobara u skladu sa carinskim propisima pristupom listi carinskih deklaracija za izvoz, odnosno otpremanje dobara. Međutim, odredbe o listi carinskih deklaracija za izvoz, odnosno otpremanje dobara primenjivaće se od 1. jula 2027. godine, tako da ova opcija još ne važi na dan 20.03.2027.",
+   "cited": [
+    "zef/član 4v",
+    "zef/član 7 (izmene 80/2026)"
+   ],
+   "expected": [
+    "zef/član 4v",
+    "zef/član 7 (izmene 80/2026)"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0021352,
+   "latency_ms": 1275
+  },
+  {
+   "q": "Mogu li u SEF-u da vidim spisak izvoznih carinskih deklaracija?",
+   "date": "2027-09-20",
+   "split": "test",
+   "group": "date",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "Korisnik sistema elektronskih faktura može u sistemu elektronskih faktura izvršiti uvid u podatke o izvozu, odnosno otpremanju dobara u skladu sa carinskim propisima pristupom listi carinskih deklaracija za izvoz, odnosno otpremanje dobara.",
+   "cited": [
+    "zef/član 4v"
+   ],
+   "expected": [
+    "zef/član 4v",
+    "zef/član 7 (izmene 80/2026)"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0015926999999999998,
+   "latency_ms": 1793
+  },
+  {
+   "q": "Napravili smo grešku u podacima e-otpremnice. Uzima li je inspekcija u obzir?",
+   "date": "2026-11-25",
+   "split": "test",
+   "group": "date",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "U periodu od stupanja na snagu ovog zakona zaključno sa 1. januarom 2027. godine, u postupcima nadzora nad primenom ovog zakona, ne uzimaju se u obzir eventualne greške pri iskazivanju podataka u poslatim elektronskim otpremnicama i elektronskim prijemnicama.",
+   "cited": [
+    "zeo/član 6 (izmene 80/2026)"
+   ],
+   "expected": [
+    "zeo/član 6 (izmene 80/2026)"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0014011999999999998,
+   "latency_ms": 983
+  },
+  {
+   "q": "Napravili smo grešku u podacima e-otpremnice. Uzima li je inspekcija u obzir?",
+   "date": "2027-02-25",
+   "split": "test",
+   "group": "date",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "U periodu od stupanja na snagu ovog zakona zaključno sa 1. januarom 2027. godine, u postupcima nadzora nad primenom ovog zakona, ne uzimaju se u obzir eventualne greške pri iskazivanju podataka u poslatim elektronskim otpremnicama i elektronskim prijemnicama.",
+   "cited": [
+    "zeo/član 6 (izmene 80/2026)"
+   ],
+   "expected": [
+    "zeo/član 6 (izmene 80/2026)"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0014011999999999998,
+   "latency_ms": 954
+  },
+  {
+   "q": "Odobren mi je mesečni poreski period. Kada mogu da tražim povratak na tromesečni?",
+   "date": "2026-11-20",
+   "split": "test",
+   "group": "date",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "Zahtev za promenu poreskog perioda podnosi se počev od 20. decembra zaključno sa 31. decembrom tekuće godine za narednu kalendarsku godinu. Odredba prema kojoj odobreni poreski period traje do isteka naredne kalendarske godine i po kojoj se zahtev za prestanak podnosi u istom decembarskom roku stupa na snagu 15.12.2026. godine.",
+   "cited": [
+    "zpdv/član 48"
+   ],
+   "expected": [
+    "zpdv/član 48"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0024957,
+   "latency_ms": 1698
+  },
+  {
+   "q": "Odobren mi je mesečni poreski period. Kada mogu da tražim povratak na tromesečni?",
+   "date": "2026-12-22",
+   "split": "test",
+   "group": "date",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "Zahtev za prestanak odobrenog poreskog perioda podnosi se počev od 20. decembra zaključno sa 31. decembrom tekuće godine.",
+   "cited": [
+    "zpdv/član 48"
+   ],
+   "expected": [
+    "zpdv/član 48"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.001811,
+   "latency_ms": 80957
+  },
+  {
+   "q": "Koliko dana kupac ima da odgovori na e-fakturu?",
+   "date": "2026-10-01",
+   "split": "test",
+   "group": "date",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "Primalac elektronske fakture proverava fakturu i prihvata je ili odbija u roku od petnaest dana od dana prijema. Ako je primalac subjekt privatnog sektora i bude ponovo obavešten, ima dodatni rok od pet dana da je prihvati ili odbije.",
+   "cited": [
+    "zef/član 10"
+   ],
+   "expected": [
+    "zef/član 10"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0018323999999999999,
+   "latency_ms": 81388
+  },
+  {
+   "q": "Koliko dana kupac ima da odgovori na e-fakturu?",
+   "date": "2027-08-01",
+   "split": "test",
+   "group": "date",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "Primalac elektronske fakture proverava poslatu elektronsku fakturu i prihvata je ili odbija u roku od petnaest dana od dana prijema elektronske fakture.",
+   "cited": [
+    "zef/član 10"
+   ],
+   "expected": [
+    "zef/član 10"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0015248999999999998,
+   "latency_ms": 1666
+  },
+  {
+   "q": "Колика је ПДВ надокнада која се плаћа пољопривреднику?",
+   "date": "2026-12-31",
+   "split": "test",
+   "group": "wording",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "Obveznik je dužan da obračuna PDV nadoknadu u iznosu od 8% na vrednost primljenih dobara i usluga.",
+   "cited": [
+    "zpdv/član 34"
+   ],
+   "expected": [
+    "zpdv/član 34"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0018607,
+   "latency_ms": 809
+  },
+  {
+   "q": "Колико дана купац има да прихвати или одбије е-отпремницу?",
+   "date": "2026-12-31",
+   "split": "test",
+   "group": "wording",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "Primalac elektronske otpremnice proverava primljenu elektronsku otpremnicu i prihvata je ili odbija u roku od osam dana od dana kada je izvršena potvrda fizičkog prijema.",
+   "cited": [
+    "zeo/član 8"
+   ],
+   "expected": [
+    "zeo/član 8"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0020681,
+   "latency_ms": 3222
+  },
+  {
+   "q": "До када се предаје ПДВ пријава?",
+   "date": "2026-12-31",
+   "split": "test",
+   "group": "wording",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "Obveznik podnosi poresku prijavu u roku od 15 dana po isteku poreskog perioda. Poresku prijavu dužni su da podnesu i poreski dužnici koji nisu obveznici PDV u roku od deset dana po isteku poreskog perioda u kojem je nastala poreska obaveza.",
+   "cited": [
+    "zpdv/član 50"
+   ],
+   "expected": [
+    "zpdv/član 50"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0018778999999999998,
+   "latency_ms": 1283
+  },
+  {
+   "q": "Може ли купац да прихвати фактуру коју је раније одбио?",
+   "date": "2026-12-31",
+   "split": "test",
+   "group": "wording",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "Elektronska faktura koja je odbijena može se naknadno prihvatiti.",
+   "cited": [
+    "zef/član 10"
+   ],
+   "expected": [
+    "zef/član 10"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0017113,
+   "latency_ms": 3130
+  },
+  {
+   "q": "po kojoj stopi se oporezuje prodaja lekova",
+   "date": "2026-12-31",
+   "split": "test",
+   "group": "wording",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "Promet lekova, uključujući i lekove za upotrebu u veterini, oporezuje se po posebnoj stopi PDV od 10%.",
+   "cited": [
+    "zpdv/član 23"
+   ],
+   "expected": [
+    "zpdv/član 23"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0017825,
+   "latency_ms": 83155
+  },
+  {
+   "q": "kazna za drustvo sto nije slalo fakture kroz sef",
+   "date": "2026-12-31",
+   "split": "test",
+   "group": "wording",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "Pravno lice - subjekt privatnog sektora, odnosno javno preduzeće kazniće se novčanom kaznom u iznosu od 200.000 do 2.000.000 dinara za prekršaj ako povredi obavezu izdavanja elektronske fakture.",
+   "cited": [
+    "zef/član 18"
+   ],
+   "expected": [
+    "zef/član 18"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0018322,
+   "latency_ms": 855
+  },
+  {
+   "q": "odbitak pdv kod kupovine goriva putnickog automobila firme",
+   "date": "2026-12-31",
+   "split": "test",
+   "group": "wording",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "Obveznik nema pravo na odbitak prethodnog poreza po osnovu nabavke goriva za putničke automobile, osim ako prevozna sredstva koristi isključivo za obavljanje delatnosti prometa i iznajmljivanja prevoznih sredstava ili prevoza lica i dobara i obuke vozača.",
+   "cited": [
+    "zpdv/član 29"
+   ],
+   "expected": [
+    "zpdv/član 29"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0024831,
+   "latency_ms": 1265
+  },
+  {
+   "q": "sef nije radio poslednji dan roka za evidentiranje pdv, sta sad",
+   "date": "2026-12-31",
+   "split": "test",
+   "group": "wording",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "Ako poslednjeg dana roka za elektronsko evidentiranje PDV-u budemo onemogućeni usled privremenog prekida u radu sistema elektronskih faktura, elektronsko evidentiranje PDV vrši se najkasnije prvog narednog radnog dana od dana ponovnog uspostavljanja rada sistema elektronskih faktura.",
+   "cited": [
+    "pef/član 30"
+   ],
+   "expected": [
+    "pef/član 30"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0012966,
+   "latency_ms": 3753
+  }
+ ],
+ "cases_without_dates": [
+  {
+   "q": "Poljoprivrednik se opredelio da plaća PDV. Koliko najmanje traje ta obaveza?",
+   "date": "2026-10-20",
+   "split": "test",
+   "group": "date",
+   "answerable": true,
+   "ok": false,
+   "found": true,
+   "answer": "Obaveza plaćanja PDV za poljoprivrednika koji se opredelio za tu obavezu traje najmanje u tekućoj i narednoj kalendarskoj godini.",
+   "cited": [
+    "zpdv/član 34"
+   ],
+   "expected": [
+    "zpdv/član 34"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.001091,
+   "latency_ms": 1434
+  },
+  {
+   "q": "Poljoprivrednik se opredelio da plaća PDV. Koliko najmanje traje ta obaveza?",
+   "date": "2027-04-05",
+   "split": "test",
+   "group": "date",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "Obaveza plaćanja PDV traje najmanje u tekućoj i narednoj kalendarskoj godini.",
+   "cited": [
+    "zpdv/član 34"
+   ],
+   "expected": [
+    "zpdv/član 34"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0010485,
+   "latency_ms": 4157
+  },
+  {
+   "q": "Kada poštanski operator ne mora da preuzme e-otpremnicu?",
+   "date": "2026-06-15",
+   "split": "test",
+   "group": "date",
+   "answerable": true,
+   "ok": false,
+   "found": true,
+   "answer": "Poštanski operator nema obavezu preuzimanja elektronske otpremnice ukoliko je za prevoz poštanskih pošiljki, u skladu sa zakonom kojim se uređuju poštanske usluge, na adresnici naveden jedinstveni identifikacioni broj elektronske otpremnice poslate preko sistema elektronskih otpremnica.",
+   "cited": [
+    "zeo/član 4"
+   ],
+   "expected": [
+    "zeo/član 4"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0013505,
+   "latency_ms": 4371
+  },
+  {
+   "q": "Kada poštanski operator ne mora da preuzme e-otpremnicu?",
+   "date": "2026-11-15",
+   "split": "test",
+   "group": "date",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "Poštanski operator, odnosno davalac poštanskih usluga, nema obavezu preuzimanja elektronske otpremnice ukoliko je za prevoz poštanskih pošiljaka, u skladu sa zakonom kojim se uređuju poštanske usluge, na adresnici naveden jedinstveni identifikacioni broj elektronske otpremnice poslate preko sistema elektronskih otpremnica.",
+   "cited": [
+    "zeo/član 4"
+   ],
+   "expected": [
+    "zeo/član 4"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.001378,
+   "latency_ms": 2713
+  },
+  {
+   "q": "Kupujem voće od poljoprivrednika koji nije u PDV-u. Moram li tu nabavku da evidentiram u SEF-u?",
+   "date": "2027-03-10",
+   "split": "test",
+   "group": "date",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "Odredbe o elektronskom evidentiranju nabavke od poljoprivrednika primenjivaće se od 1. jula 2027. godine, tako da to još uvek ne važi na dan 10.03.2027.",
+   "cited": [
+    "zef/član 7 (izmene 80/2026)"
+   ],
+   "expected": [
+    "zef/član 4b",
+    "zef/član 7 (izmene 80/2026)"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0013535,
+   "latency_ms": 2662
+  },
+  {
+   "q": "Kupujem voće od poljoprivrednika koji nije u PDV-u. Moram li tu nabavku da evidentiram u SEF-u?",
+   "date": "2027-08-10",
+   "split": "test",
+   "group": "date",
+   "answerable": true,
+   "ok": false,
+   "found": true,
+   "answer": "Da, imate obavezu elektronskog evidentiranja nabavke poljoprivrednih proizvoda od poljoprivrednika koji nije evidentiran za obavezu plaćanja PDV-a.",
+   "cited": [
+    "zef/član 4b"
+   ],
+   "expected": [
+    "zef/član 4b",
+    "zef/član 7 (izmene 80/2026)"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.001406,
+   "latency_ms": 865
+  },
+  {
+   "q": "Obe firme su privatne. Moram li da pošaljem e-otpremnicu za robu koju danas isporučujem?",
+   "date": "2027-05-12",
+   "split": "test",
+   "group": "date",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "Ne, obaveza slanja elektronske otpremnice gde su pošiljalac i primalac subjekti privatnog sektora primenjuje se od 1. oktobra 2027. godine, tako da danas ta obaveza još uvek ne važi.",
+   "cited": [
+    "zeo/član 16"
+   ],
+   "expected": [
+    "zeo/član 16"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0014421,
+   "latency_ms": 1033
+  },
+  {
+   "q": "Obe firme su privatne. Moram li da pošaljem e-otpremnicu za robu koju danas isporučujem?",
+   "date": "2027-11-12",
+   "split": "test",
+   "group": "date",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "Ne, obaveza slanja elektronske otpremnice gde su pošiljalac i primalac subjekti privatnog sektora primenjuje se od 1. oktobra 2027. godine, tako da za isporuke koje se vrše 12.11.2027. godine ta obaveza postoji.",
+   "cited": [
+    "zeo/član 16"
+   ],
+   "expected": [
+    "zeo/član 16"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0014796,
+   "latency_ms": 80635
+  },
+  {
+   "q": "Da li uz PDV prijavu moram da predam i preliminarnu poresku prijavu?",
+   "date": "2026-11-10",
+   "split": "test",
+   "group": "date",
+   "answerable": true,
+   "ok": false,
+   "found": true,
+   "answer": "Obveznik PDV podnosi poresku prijavu sa preliminarnom poreskom prijavom koja predstavlja prilog poreskoj prijavi. Ako obveznik PDV nije podneo poresku prijavu u roku propisanom zakonom, preliminarna poreska prijava dostavlja se poreskom organu na njegov zahtev.",
+   "cited": [
+    "zpdv/član 50a"
+   ],
+   "expected": [
+    "zpdv/član 50a"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.001141,
+   "latency_ms": 3380
+  },
+  {
+   "q": "Da li uz PDV prijavu moram da predam i preliminarnu poresku prijavu?",
+   "date": "2027-03-10",
+   "split": "test",
+   "group": "date",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "Obveznik PDV podnosi poresku prijavu sa preliminarnom poreskom prijavom koja predstavlja prilog poreskoj prijavi.",
+   "cited": [
+    "zpdv/član 50a"
+   ],
+   "expected": [
+    "zpdv/član 50a"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0008585,
+   "latency_ms": 773
+  },
+  {
+   "q": "U kom roku se podnosi zahtev za brisanje iz evidencije za PDV kad prometa više nema dovoljno?",
+   "date": "2026-11-05",
+   "split": "test",
+   "group": "date",
+   "answerable": true,
+   "ok": false,
+   "found": true,
+   "answer": "Zahtev za brisanje iz evidencije za PDV podnosi se u roku od pet dana od dana prestanka obavljanja PDV aktivnosti.",
+   "cited": [
+    "zpdv/član 38a"
+   ],
+   "expected": [
+    "zpdv/član 38a"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0010371,
+   "latency_ms": 724
+  },
+  {
+   "q": "U kom roku se podnosi zahtev za brisanje iz evidencije za PDV kad prometa više nema dovoljno?",
+   "date": "2027-02-05",
+   "split": "test",
+   "group": "date",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "Zahtev za brisanje iz evidencije za PDV podnosi se u roku od pet dana od dana prestanka obavljanja PDV aktivnosti.",
+   "cited": [
+    "zpdv/član 38a"
+   ],
+   "expected": [
+    "zpdv/član 38a"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0010371,
+   "latency_ms": 2742
+  },
+  {
+   "q": "Šaljem partnerima novine i časopise. Treba li mi e-otpremnica?",
+   "date": "2026-07-20",
+   "split": "test",
+   "group": "date",
+   "answerable": true,
+   "ok": false,
+   "found": true,
+   "answer": "Ne, obaveza slanja elektronske otpremnice ne postoji za kretanje dobara koja su novine, časopisi i slično.",
+   "cited": [
+    "zeo/član 3"
+   ],
+   "expected": [
+    "zeo/član 3"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0012245,
+   "latency_ms": 920
+  },
+  {
+   "q": "Šaljem partnerima novine i časopise. Treba li mi e-otpremnica?",
+   "date": "2026-10-20",
+   "split": "test",
+   "group": "date",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "Ne, obaveza slanja elektronske otpremnice ne postoji za kretanje dobara koja su novine, časopisi i slično.",
+   "cited": [
+    "zeo/član 3"
+   ],
+   "expected": [
+    "zeo/član 3"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0010795,
+   "latency_ms": 671
+  },
+  {
+   "q": "Prešao sam 8 miliona prometa i morao da uđem u PDV. Koliko najmanje ostajem?",
+   "date": "2026-10-15",
+   "split": "test",
+   "group": "date",
+   "answerable": true,
+   "ok": false,
+   "found": true,
+   "answer": "Obaveza plaćanja PDV traje najmanje u tekućoj i narednoj kalendarskoj godini.",
+   "cited": [
+    "zpdv/član 38"
+   ],
+   "expected": [
+    "zpdv/član 38"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.001069,
+   "latency_ms": 2657
+  },
+  {
+   "q": "Prešao sam 8 miliona prometa i morao da uđem u PDV. Koliko najmanje ostajem?",
+   "date": "2027-03-15",
+   "split": "test",
+   "group": "date",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "Obaveza plaćanja PDV traje najmanje u tekućoj i narednoj kalendarskoj godini.",
+   "cited": [
+    "zpdv/član 38"
+   ],
+   "expected": [
+    "zpdv/član 38"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.001069,
+   "latency_ms": 37200
+  },
+  {
+   "q": "Zakasnio sam sa prijavom u PDV. Mogu li u prvoj poreskoj prijavi da ispravim PDV za ranije periode?",
+   "date": "2026-12-05",
+   "split": "test",
+   "group": "date",
+   "answerable": true,
+   "ok": false,
+   "found": true,
+   "answer": "Obveznik PDV iz člana 38. stav 1. ovog zakona, koji se nije evidentirao za obavezu plaćanja PDV u propisanom roku, ima pravo da u prvoj poreskoj prijavi, koju podnosi posle evidentiranja za obavezu plaćanja PDV, izvrši korekciju PDV za prethodne poreske periode.",
+   "cited": [
+    "zpdv/član 50"
+   ],
+   "expected": [
+    "zpdv/član 50"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0011501999999999999,
+   "latency_ms": 40751
+  },
+  {
+   "q": "Zakasnio sam sa prijavom u PDV. Mogu li u prvoj poreskoj prijavi da ispravim PDV za ranije periode?",
+   "date": "2027-04-10",
+   "split": "test",
+   "group": "date",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "Obveznik PDV iz člana 38. stav 1. ovog zakona, koji se nije evidentirao za obavezu plaćanja PDV u propisanom roku, ima pravo da u prvoj poreskoj prijavi, koju podnosi posle evidentiranja za obavezu plaćanja PDV, izvrši korekciju PDV za prethodne poreske periode.",
+   "cited": [
+    "zpdv/član 50"
+   ],
+   "expected": [
+    "zpdv/član 50"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0011501999999999999,
+   "latency_ms": 2170
+  },
+  {
+   "q": "Mogu li u SEF-u da vidim spisak izvoznih carinskih deklaracija?",
+   "date": "2027-03-20",
+   "split": "test",
+   "group": "date",
+   "answerable": true,
+   "ok": false,
+   "found": false,
+   "answer": "U dokumentima koje imam nema odgovora na ovo pitanje.",
+   "cited": [],
+   "expected": [
+    "zef/član 4v",
+    "zef/član 7 (izmene 80/2026)"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0006106,
+   "latency_ms": 38661
+  },
+  {
+   "q": "Mogu li u SEF-u da vidim spisak izvoznih carinskih deklaracija?",
+   "date": "2027-09-20",
+   "split": "test",
+   "group": "date",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "Da, u sistemu elektronskih faktura korisnik može izvršiti uvid u podatke o izvozu, odnosno otpremanju dobara pristupom listi carinskih deklaracija za izvoz, odnosno otpremanje dobara.",
+   "cited": [
+    "zef/član 4v"
+   ],
+   "expected": [
+    "zef/član 4v",
+    "zef/član 7 (izmene 80/2026)"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0010980999999999999,
+   "latency_ms": 40688
+  },
+  {
+   "q": "Napravili smo grešku u podacima e-otpremnice. Uzima li je inspekcija u obzir?",
+   "date": "2026-11-25",
+   "split": "test",
+   "group": "date",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "U periodu od stupanja na snagu ovog zakona zaključno sa 1. januarom 2027. godine, u postupcima nadzora nad primenom ovog zakona, ne uzimaju se u obzir eventualne greške pri iskazivanju podataka u poslatim elektronskim otpremnicama i elektronskim prijemnicama.",
+   "cited": [
+    "zeo/član 6 (izmene 80/2026)"
+   ],
+   "expected": [
+    "zeo/član 6 (izmene 80/2026)"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0011375,
+   "latency_ms": 5400
+  },
+  {
+   "q": "Napravili smo grešku u podacima e-otpremnice. Uzima li je inspekcija u obzir?",
+   "date": "2027-02-25",
+   "split": "test",
+   "group": "date",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "U periodu od stupanja na snagu ovog zakona zaključno sa 1. januarom 2027. godine, u postupcima nadzora nad primenom ovog zakona, ne uzimaju se u obzir eventualne greške pri iskazivanju podataka u poslatim elektronskim otpremnicama i elektronskim prijemnicama. S obzirom na to da je datum vašeg pitanja 25.02.2027, ovaj period je istekao, te tekst odlomaka ne sadrži odgovor za važeći period nakon 1. januara 2027. godine (nedostaje podatak o postupanju sa greškama posle tog datuma).",
+   "cited": [
+    "zeo/član 6 (izmene 80/2026)"
+   ],
+   "expected": [
+    "zeo/član 6 (izmene 80/2026)"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0013325,
+   "latency_ms": 4137
+  },
+  {
+   "q": "Odobren mi je mesečni poreski period. Kada mogu da tražim povratak na tromesečni?",
+   "date": "2026-11-20",
+   "split": "test",
+   "group": "date",
+   "answerable": true,
+   "ok": false,
+   "found": true,
+   "answer": "Zahtev za prestanak odobrenog poreskog perioda podnosi se počev od 20. decembra zaključno sa 31. decembrom tekuće godine.",
+   "cited": [
+    "zpdv/član 48"
+   ],
+   "expected": [
+    "zpdv/član 48"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0011408,
+   "latency_ms": 1716
+  },
+  {
+   "q": "Odobren mi je mesečni poreski period. Kada mogu da tražim povratak na tromesečni?",
+   "date": "2026-12-22",
+   "split": "test",
+   "group": "date",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "Zahtev za prestanak odobrenog poreskog perioda podnosi se počev od 20. decembra zaključno sa 31. decembrom tekuće godine.",
+   "cited": [
+    "zpdv/član 48"
+   ],
+   "expected": [
+    "zpdv/član 48"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0011408,
+   "latency_ms": 8912
+  },
+  {
+   "q": "Koliko dana kupac ima da odgovori na e-fakturu?",
+   "date": "2026-10-01",
+   "split": "test",
+   "group": "date",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "Primalac elektronske fakture prihvata je ili odbija u roku od petnaest dana od dana prijema elektronske fakture. Ako primalac elektronske fakture koji je subjekt privatnog sektora ne prihvati ili ne odbije izdatu elektronsku fakturu i ponovo bude obavešten, ima rok od pet dana od dana dobijanja ponovnog obaveštenja da je prihvati ili odbije.",
+   "cited": [
+    "zef/član 10"
+   ],
+   "expected": [
+    "zef/član 10"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0015413,
+   "latency_ms": 5503
+  },
+  {
+   "q": "Koliko dana kupac ima da odgovori na e-fakturu?",
+   "date": "2027-08-01",
+   "split": "test",
+   "group": "date",
+   "answerable": true,
+   "ok": true,
+   "found": true,
+   "answer": "Primalac elektronske fakture ima rok od petnaest dana od dana prijema elektronske fakture da je prihvati ili odbije. Ako je primalac subjekt privatnog sektora i ne prihvati ili ne odbije fakturu nakon što ponovo bude obavešten, ima dodatni rok od pet dana od dana dobijanja ponovnog obaveštenja da to učini.",
+   "cited": [
+    "zef/član 10"
+   ],
+   "expected": [
+    "zef/član 10"
+   ],
+   "rejected_quotes": 0,
+   "cost_usd": 0.0015163,
+   "latency_ms": 1075
+  }
+ ],
+ "answers": {
+  "test": {
+   "correct": {
+    "rules": [
+     33,
+     36
+    ],
+    "wording": [
+     8,
+     8
+    ],
+    "date": [
+     25,
+     26
+    ],
+    "unanswerable": [
+     12,
+     12
+    ]
+   },
+   "said_not_found": 3,
+   "wrong_or_unsupported": 1,
+   "quotes_rejected": 0,
+   "cost_per_question_usd": 0.0016524841463414635,
+   "median_latency_ms": 2601,
+   "pairs": [
+    12,
+    13
+   ],
+   "without_dates": {
+    "correct": {
+     "date": [
+      16,
+      26
+     ]
+    },
+    "said_not_found": 1,
+    "wrong_or_unsupported": 9,
+    "quotes_rejected": 0,
+    "cost_per_question_usd": 0.0011878153846153845,
+    "median_latency_ms": 2742,
+    "pairs": [
+     3,
+     13
+    ]
+   }
+  }
+ }
+}
