@@ -18,7 +18,7 @@ class Base(DeclarativeBase):
 
 def make_engine(url: str | None = None):
     url = url or settings.database_url
-    kwargs: dict = {"future": True}
+    kwargs: dict = {"future": True, "pool_pre_ping": True}  # a restarted database must not cost a failed request
     if url.startswith("sqlite"):
         db_path = url.split("///", 1)[-1]
         if db_path and db_path != ":memory:":

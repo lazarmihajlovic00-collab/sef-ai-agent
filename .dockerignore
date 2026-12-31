@@ -1,0 +1,7 @@
+.git
+.env
+ops/.env
+**/node_modules
+web/dist
+data
+tests

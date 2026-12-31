@@ -68,6 +68,7 @@ def chat_model() -> str:
     return os.environ.get("CHAT_MODEL") or DEFAULT_MODELS[provider() or "anthropic"]["chat"]
 
 
+TIMEOUT_S = 120  # without a limit, an AI service that never answers would hold the sync forever
 _client_lock = threading.Lock()
 _clients: dict = {}
 
@@ -77,7 +78,7 @@ def client():
     if "anthropic" not in _clients:
         import anthropic
 
-        _clients["anthropic"] = anthropic.Anthropic()
+        _clients["anthropic"] = anthropic.Anthropic(timeout=TIMEOUT_S)
     return _clients["anthropic"]
 
 
@@ -88,10 +89,10 @@ def gemini_client():
             from google.genai import types
 
             # Free-tier keys are rate limited per minute; retry 429/5xx with exponential backoff.
-            retry = types.HttpRetryOptions(attempts=8, initial_delay=5, max_delay=90, exp_base=2,
+            retry = types.HttpRetryOptions(attempts=int(os.environ.get("LLM_ATTEMPTS", "8")), initial_delay=5, max_delay=90, exp_base=2,
                                            http_status_codes=[429, 500, 503, 504])
             _clients["gemini"] = genai.Client(api_key=_gemini_key(), http_options=types.HttpOptions(
-                api_version="v1beta", retry_options=retry))
+                api_version="v1beta", retry_options=retry, timeout=TIMEOUT_S * 1000))
         return _clients["gemini"]
 
 

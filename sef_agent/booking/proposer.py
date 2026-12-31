@@ -11,7 +11,7 @@ from sqlalchemy.orm import Session
 from ..domain.chart_of_accounts import ACCOUNTS, PAYABLES_ACCOUNT, VAT_ACCOUNT
 from ..models import BookingProposal, Invoice, Item, PurchaseOrder
 from ..sef.ubl import q2
-from .classifier import Classification, LineInput, LLMClassifier, RuleClassifier
+from .classifier import Classification, LineInput, RuleClassifier
 
 
 def classify_lines(session: Session, inv: Invoice, classifier) -> list[Classification]:
@@ -24,10 +24,7 @@ def classify_lines(session: Session, inv: Invoice, classifier) -> list[Classific
             continue
         li = LineInput(ln.description, inv.supplier_name, inv.supplier.category if inv.supplier else None,
                        str(ln.net_amount))
-        if isinstance(classifier, LLMClassifier):
-            out.append(classifier.classify(li, invoice_id=inv.id))
-        else:
-            out.append(classifier.classify(li))
+        out.append(classifier.classify(li, invoice_id=inv.id))
     return out
 
 

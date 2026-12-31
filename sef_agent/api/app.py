@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 import json
-from contextlib import asynccontextmanager
 import os
+from contextlib import asynccontextmanager
+from dataclasses import asdict
 from datetime import date
 from decimal import Decimal
 from pathlib import Path
@@ -19,11 +20,11 @@ from sqlalchemy.orm import Session
 from .. import audit, deadlines, llm
 from ..agent import queries
 from ..db import SessionLocal, init_db
-from ..ingest import pull_from_sef
 from ..models import ActionRequest, AuditEvent, Finding, Invoice, LLMCall
 from ..pipeline import ApprovalError, decide, default_classifier, process_invoice
 from ..roi import RoiInputs, compute_roi
 from ..sef.client import make_client
+from ..sync import health as sync_health, open_issues, run_sync
 
 STATIC = Path(__file__).resolve().parents[2] / "web" / "dist"
 EVAL_JSON = Path("docs/eval_report.json")
@@ -81,6 +82,7 @@ def summary(s: Session = Depends(db)):
     return {"as_of": queries.as_of().isoformat(), "by_status": by_status, "findings_by_type": by_type,
             "pending_actions": pending, "open_payables": pay["total_open"],
             "open_in_exception": pay["of_which_in_exception"], "due_this_month": pay_month["total_open"],
+            "set_aside": [{"sef_id": i.sef_id, "stage": i.stage, "since": i.first_seen.isoformat()} for i in open_issues(s)],
             "llm_enabled": llm.llm_available(), "llm_cost_usd": round(float(llm_cost), 4)}
 
 
@@ -128,13 +130,12 @@ def reprocess(inv_id: int, s: Session = Depends(db), user: str = Depends(current
 
 @app.post("/api/sync")
 def sync(s: Session = Depends(db), user: str = Depends(current_user)):
-    client = make_client()
-    new = pull_from_sef(s, client, date(2026, 1, 1), queries.as_of())
-    clf = default_classifier(s)
-    for inv in sorted(new, key=lambda i: i.sef_id):
-        process_invoice(s, inv, clf)
-    audit.log(s, user, "sef.sync", "system", "sef", {"new": len(new)})
-    return {"new": len(new)}
+    return asdict(run_sync(s, make_client(), date(2026, 1, 1), queries.as_of(), user=user))
+
+
+@app.get("/api/health")
+def health(s: Session = Depends(db)):
+    return sync_health(s)
 
 
 @app.get("/api/actions")

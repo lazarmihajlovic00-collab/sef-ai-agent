@@ -6,7 +6,7 @@ import hashlib
 import json
 from datetime import datetime
 
-from sqlalchemy import select
+from sqlalchemy import select, text
 from sqlalchemy.orm import Session
 
 from .models import AuditEvent, utcnow
@@ -24,6 +24,9 @@ def _digest(prev_hash: str, ts: datetime, actor: str, event: str, entity: str, e
 
 
 def log(session: Session, actor: str, event: str, entity: str, entity_id, data: dict | None = None) -> AuditEvent:
+    if session.get_bind().dialect.name == "postgresql":
+        # Writers take turns until commit. Otherwise two of them read the same last row and the chain splits.
+        session.execute(text("select pg_advisory_xact_lock(720017)"))
     last = session.execute(select(AuditEvent).order_by(AuditEvent.id.desc()).limit(1)).scalar_one_or_none()
     prev = last.hash if last else GENESIS
     ts = utcnow().replace(microsecond=0)

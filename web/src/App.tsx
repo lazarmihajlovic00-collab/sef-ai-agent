@@ -72,6 +72,9 @@ function Kpis({ s, onSync }: { s: Summary; onSync: () => void }) {
       <div className="kpi actions">
         <button className="primary" onClick={onSync}>Preuzmi nove iz SEF-a</button>
         <small>{s.llm_enabled ? `LLM uključen · potrošeno $${s.llm_cost_usd.toFixed(4)}` : "LLM isključen (radi samo sa pravilima)"}</small>
+        {s.set_aside.length > 0 && (
+          <small role="status"><b>Odloženo zbog greške:</b> {s.set_aside.map((x) => `SEF ${x.sef_id}`).join(", ")}. Pokušava se ponovo pri svakom preuzimanju.</small>
+        )}
       </div>
     </section>
   );
