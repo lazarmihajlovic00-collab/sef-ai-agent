@@ -212,7 +212,7 @@ tests/          76 tests, including the law text on a date, both agent loops (Cl
 
 ## Limitations and next steps
 
-- Not ready for real invoices. A [risk self-assessment](docs/risk/README.md) tested 41 controls, fixed three risks and
+- Not ready for real invoices. A [risk self-assessment](docs/risk/README.md) ran 41 control tests, fixed the findings behind three risks and
   repeated the tests. Login, a second approver, backup and a stronger audit log are still open.
 - Line discounts, prepayments and other currencies are not calculated; such invoices go to a person.
 - Demo authentication is a user name in a header; production needs SSO/OIDC and roles (who may approve what amount).
