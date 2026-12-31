@@ -1,0 +1,10 @@
+[Unit]
+Description=Check the SEF agent and report (timer)
+
+[Timer]
+OnCalendar=*:0/5
+Persistent=true
+RandomizedDelaySec=0
+
+[Install]
+WantedBy=timers.target

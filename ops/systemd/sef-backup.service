@@ -1,0 +1,11 @@
+[Unit]
+Description=Back up the SEF agent to S3
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+User=sef
+WorkingDirectory=/opt/sef/ops
+ExecStart=/opt/sef/ops/bin/backup.sh
+TimeoutStartSec=15min
