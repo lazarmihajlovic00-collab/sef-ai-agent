@@ -27,6 +27,8 @@ from ..sef.client import make_client
 from ..sync import health as sync_health, open_issues, run_sync
 
 STATIC = Path(__file__).resolve().parents[2] / "web" / "dist"
+if not STATIC.exists():  # installed as a package (Docker): the build is in the working directory
+    STATIC = Path("web/dist").resolve()
 EVAL_JSON = Path("docs/eval_report.json")
 
 
