@@ -21,11 +21,11 @@ That work is repetitive, error-prone and the place where duplicate payments and 
 | Pull new invoices from SEF | `SefClient` (public API with `ApiKey`, or a mock with the same interface) | system |
 | Parse UBL 2.1 (SRBDT profile) | `sef/ubl.py`, XXE-safe parser | system |
 | Duplicate checks | same number (normalised: `ABC-2026-0018` = `ABC/2026/18`), and same amount within 45 days | rules |
-| Supplier checks | PIB check digit (ISO 7064 MOD 11,10), unknown supplier, **bank account differs from master data** | rules |
+| Supplier checks | PIB check digit (ISO 7064 MOD 11,10), unknown supplier, **bank account differs from master data** or is missing | rules |
 | 3-way match | invoice vs purchase order (price, item) vs goods receipt (quantity, net of earlier invoices) | rules |
-| Arithmetic | VAT per rate and totals | rules |
+| Arithmetic | line = quantity x price, net = sum of lines, VAT per rate, total; foreign currency goes to a person | rules |
 | Booking proposal | account per line: item master, or LLM classification with structured output for free-text lines (Claude or Gemini) | LLM + rules |
-| Questions in Serbian | tool-using agent; every number comes from SQL tools | LLM |
+| Questions in Serbian | tool-using agent; every number comes from SQL tools; open findings are printed next to the answer by code | LLM + code |
 | Same data inside Claude Desktop or another MCP host | MCP server with 6 read-only tools and 1 request tool | LLM |
 | Rules questions | search in the law text **as it applied on the asked date**; quotes checked word for word by code | LLM + code |
 | Deadlines and VAT period per invoice | last day to answer, day it counts as rejected, VAT return it goes into, with the article | rules |
@@ -206,12 +206,15 @@ sef_agent/
   audit.py      hash-chained audit log
   roi.py        business-case calculator
 web/            React + TypeScript dashboard (Vite)
-tests/          64 tests, including the law text on a date, both agent loops (Claude, Gemini) with scripted fake models and the MCP server
+tests/          76 tests, including the law text on a date, both agent loops (Claude, Gemini) with scripted fake models and the MCP server
                 through a real MCP client
 ```
 
 ## Limitations and next steps
 
+- Not ready for real invoices. A [risk self-assessment](docs/risk/README.md) ran 41 control tests, fixed the findings behind three risks and
+  repeated the tests. Login, a second approver, backup and a stronger audit log are still open.
+- Line discounts, prepayments and other currencies are not calculated; such invoices go to a person.
 - Demo authentication is a user name in a header; production needs SSO/OIDC and roles (who may approve what amount).
 - Booking export to a specific ERP (Pantheon, Minimax, SAP B1) is not built; proposals are stored as JSON entries.
 - The chart of accounts is a simplified excerpt; account labels in the hard set were not reviewed by a certified

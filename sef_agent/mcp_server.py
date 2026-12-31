@@ -21,14 +21,13 @@ from mcp.server import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 from mcp.types import ToolAnnotations
 from pydantic import Field
-from sqlalchemy import select
 from sqlalchemy.orm import Session, sessionmaker
 
 from . import audit, deadlines
 from .agent import queries
 from .db import SessionLocal, session_scope
-from .models import ActionRequest, ActionStatus, FindingType, Invoice, InvoiceStatus
-from .pipeline import request_rejection
+from .models import FindingType
+from .pipeline import request_rejection_by_sef_id
 from .rag.index import default_index
 from .rag.validity import text_on
 
@@ -50,7 +49,9 @@ Faktura sa bar jednim blokirajucim nalazom ima status EXCEPTION i ceka coveka.
 - PRICE_MISMATCH: cena odstupa od narudzbenice vise od tolerancije
 - PRICE_WITHIN_TOLERANCE: cena odstupa, ali u okviru tolerancije
 - QTY_NOT_RECEIVED: fakturisano je vise nego sto je primljeno
-- VAT_MISMATCH, TOTAL_MISMATCH: PDV ili zbir se ne slaze
+- VAT_MISMATCH, TOTAL_MISMATCH: PDV, iznos stavke, osnovica ili zbir se ne slaze
+- FOREIGN_CURRENCY: faktura nije u RSD, pa cene nisu uporedjene sa narudzbenicom
+- NO_BANK_ACCOUNT: na fakturi nema tekuceg racuna (upozorenje, ne blokira)
 """
 
 
@@ -115,14 +116,7 @@ def build_server(factory: sessionmaker = SessionLocal) -> MCPServer:
         number: Annotated[str, Field(description="broj fakture ili SEF ID")],
     ) -> dict:
         """Jedna faktura: stavke, placeno, nalazi, predlog knjizenja i zahtevi koji cekaju odobrenje."""
-        def fn(s: Session) -> dict:
-            out = queries.get_invoice(s, number)
-            if "error" not in out:
-                # a duplicate carries the same number as the original, so say which SEF IDs share it
-                out["sef_ids_with_this_number"] = list(s.execute(
-                    select(Invoice.sef_id).where(Invoice.number == out["number"]).order_by(Invoice.sef_id)).scalars())
-            return out
-        return call("get_invoice", {"number": number}, fn)
+        return call("get_invoice", {"number": number}, lambda s: queries.get_invoice(s, number))
 
     @server.tool(title="Rokovi za odluku i PDV", annotations=READ)
     def decision_deadlines(
@@ -158,21 +152,8 @@ def build_server(factory: sessionmaker = SessionLocal) -> MCPServer:
         reason: Annotated[str, Field(min_length=5, max_length=250, description="razlog, vidi ga osoba koja odobrava")],
     ) -> dict:
         """Napravi ZAHTEV za odbijanje fakture. Nista se ne odbija dok ga covek ne odobri u aplikaciji."""
-        def fn(s: Session) -> dict:
-            inv = s.execute(select(Invoice).where(Invoice.sef_id == sef_id)).scalar_one_or_none()
-            if inv is None:
-                return {"error": f"faktura sa SEF ID {sef_id} nije pronadjena"}
-            if inv.status in (InvoiceStatus.APPROVED.value, InvoiceStatus.REJECTED.value):
-                return {"error": f"o fakturi {inv.number} je vec odluceno ({inv.status})"}
-            pending = s.execute(select(ActionRequest).where(
-                ActionRequest.invoice_id == inv.id, ActionRequest.action == "REJECT_IN_SEF",
-                ActionRequest.status == ActionStatus.PENDING.value)).scalars().first()
-            if pending:
-                return {"error": f"zahtev za odbijanje vec ceka odobrenje (zahtev {pending.id})"}
-            ar = request_rejection(s, inv, ACTOR, reason)
-            return {"request_id": ar.id, "number": inv.number, "status": ar.status,
-                    "note": "ceka odobrenje odgovorne osobe; faktura jos nije odbijena"}
-        return call("request_invoice_rejection", {"sef_id": sef_id, "reason": reason}, fn)
+        return call("request_invoice_rejection", {"sef_id": sef_id, "reason": reason},
+                    lambda s: request_rejection_by_sef_id(s, sef_id, ACTOR, reason))
 
     @server.resource("sef://kontrole", title="Pravila kontrole", mime_type="text/markdown")
     def rules() -> str:

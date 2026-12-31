@@ -25,7 +25,7 @@ export type InvoiceDetail = {
 };
 export type AuditRow = { id: number; ts: string; actor: string; event: string; entity: string; entity_id: string; data: Record<string, unknown>; hash: string };
 export type Roi = { auto_share: number; hours_saved: number; net_rsd: number; table: [string, string][] };
-export type ChatReply = { answer: string; tool_calls: { name: string; input: unknown }[]; sources: Source[]; cost_usd: number; latency_ms: number };
+export type ChatReply = { answer: string; tool_calls: { name: string; input: unknown }[]; sources: Source[]; findings: string[]; cost_usd: number; latency_ms: number };
 export type DeadlineRow = {
   id: number; number: string; supplier: string; issue_date: string; vat: string; status: string; findings: string[];
   state: "U_ROKU" | "OPOMENA" | "ISTEKAO"; respond_by: string; counts_as_rejected_after: string;
@@ -74,6 +74,7 @@ export const FINDING_LABEL: Record<string, string> = {
   PO_SUPPLIER_MISMATCH: "Narudžbenica drugog dobavljača", PRICE_MISMATCH: "Razlika u ceni",
   PRICE_WITHIN_TOLERANCE: "Cena u toleranciji", QTY_NOT_RECEIVED: "Količina nije primljena",
   ITEM_NOT_ON_PO: "Stavka van narudžbenice", VAT_MISMATCH: "Greška u PDV-u", TOTAL_MISMATCH: "Greška u zbiru",
+  FOREIGN_CURRENCY: "Strana valuta", NO_BANK_ACCOUNT: "Nema tekućeg računa",
 };
 export const STATUS_LABEL: Record<string, string> = {
   NEW: "Nova", READY: "Spremna", EXCEPTION: "Izuzetak", APPROVED: "Odobrena", REJECTED: "Odbijena",

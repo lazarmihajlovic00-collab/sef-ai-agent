@@ -311,6 +311,10 @@ function Chat({ llm }: { llm: boolean }) {
             {m.r ? (
               <div className="a">
                 <p>{m.r.answer}</p>
+                {m.r.findings.length > 0 && (
+                  <div className="notice"><strong>Otvoreni nalazi (iz baze, ne piše ih AI)</strong>
+                    <ul>{m.r.findings.map((f, k) => <li key={k}>{f}</li>)}</ul></div>
+                )}
                 {m.r.sources.length > 0 && <Rules rules={m.r.sources} />}
                 <small className="muted">alati: {m.r.tool_calls.map((t) => t.name).join(", ") || "-"} · ${m.r.cost_usd.toFixed(4)} · {(m.r.latency_ms / 1000).toFixed(1)} s</small>
               </div>

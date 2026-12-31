@@ -112,7 +112,7 @@ def list_exceptions(session: Session, finding_type: str | None = None, supplier_
 
 
 def get_invoice(session: Session, number: str) -> dict:
-    inv =session.execute(select(Invoice).where(Invoice.number == number.strip()).order_by(Invoice.sef_id)).scalars().first()
+    inv = session.execute(select(Invoice).where(Invoice.number == number.strip()).order_by(Invoice.sef_id)).scalars().first()
     if inv is None and number.strip().isdigit():
         inv = session.execute(select(Invoice).where(Invoice.sef_id == int(number.strip()))).scalar_one_or_none()
     if inv is None:
@@ -121,7 +121,11 @@ def get_invoice(session: Session, number: str) -> dict:
     prop = inv.proposals[-1] if inv.proposals else None
     pending = session.execute(select(ActionRequest).where(ActionRequest.invoice_id == inv.id)).scalars().all()
     return {
-        "number": inv.number, "sef_id": inv.sef_id, "supplier": inv.supplier_name, "pib": inv.supplier_pib,
+        "number": inv.number, "sef_id": inv.sef_id,
+        # a duplicate carries the same number as the original, so say which SEF IDs share it
+        "sef_ids_with_this_number": list(session.execute(select(Invoice.sef_id).where(
+            Invoice.number == inv.number).order_by(Invoice.sef_id)).scalars()),
+        "currency": inv.currency, "supplier": inv.supplier_name, "pib": inv.supplier_pib,
         "issue_date": inv.issue_date.isoformat(), "due_date": inv.due_date.isoformat() if inv.due_date else None,
         "order_reference": inv.order_reference, "net": str(inv.net_amount), "vat": str(inv.vat_amount),
         "total": str(inv.total_amount), "paid": str(paid), "status": inv.status,

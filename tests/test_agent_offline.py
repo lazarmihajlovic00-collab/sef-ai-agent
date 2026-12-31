@@ -71,7 +71,7 @@ def test_agent_can_only_request_rejection(seeded, fake):
     fake([
         lambda kw: NS(stop_reason="tool_use", usage=usage(), content=[
             NS(type="tool_use", id="tu_9", name="request_invoice_rejection",
-               input={"number": exc["number"], "reason": "cena veca od narudzbenice"})]),
+               input={"sef_id": exc["sef_id"], "reason": "cena veca od narudzbenice"})]),
         lambda kw: NS(stop_reason="end_turn", usage=usage(),
                       content=[NS(type="text", text="Zahtev za odbijanje ceka odobrenje.")]),
     ])
