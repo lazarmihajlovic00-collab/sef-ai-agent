@@ -179,6 +179,7 @@ def chat(body: ChatIn, s: Session = Depends(db), user: str = Depends(current_use
     audit.log(s, user, "chat.question", "chat", "-", {"question": body.question,
                                                       "tools": [t["name"] for t in res.tool_calls]})
     return {"answer": res.answer, "tool_calls": res.tool_calls, "sources": res.sources,
+            "findings": res.findings,
             "cost_usd": round(res.cost_usd, 5),
             "latency_ms": res.latency_ms}
 

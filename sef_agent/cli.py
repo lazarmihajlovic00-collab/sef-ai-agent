@@ -74,6 +74,8 @@ def cmd_ask(args) -> None:
     with session_scope() as s:
         res = ask(s, args.question, user=args.user)
     print(res.answer)
+    if res.findings:
+        print("\nOtvoreni nalazi (iz baze, ne pise ih AI):" + "".join(f"\n- {f}" for f in res.findings))
     print(f"\n[tools: {', '.join(c['name'] for c in res.tool_calls)} | ${res.cost_usd:.4f}]")
 
 

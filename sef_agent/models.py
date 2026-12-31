@@ -42,6 +42,8 @@ class FindingType(str, Enum):
     ITEM_NOT_ON_PO = "ITEM_NOT_ON_PO"
     VAT_MISMATCH = "VAT_MISMATCH"
     TOTAL_MISMATCH = "TOTAL_MISMATCH"
+    FOREIGN_CURRENCY = "FOREIGN_CURRENCY"
+    NO_BANK_ACCOUNT = "NO_BANK_ACCOUNT"
 
 
 class Severity(str, Enum):

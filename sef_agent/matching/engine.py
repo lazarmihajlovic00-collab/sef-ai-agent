@@ -39,6 +39,8 @@ SEVERITY: dict[FindingType, Severity] = {
     FindingType.ITEM_NOT_ON_PO: Severity.BLOCK,
     FindingType.VAT_MISMATCH: Severity.BLOCK,
     FindingType.TOTAL_MISMATCH: Severity.BLOCK,
+    FindingType.FOREIGN_CURRENCY: Severity.BLOCK,
+    FindingType.NO_BANK_ACCOUNT: Severity.WARN,
 }
 PO_REQUIRED_CATEGORIES = {"goods", "mixed"}
 
@@ -93,13 +95,28 @@ def check_invoice(session: Session, inv: Invoice) -> list[_F]:
     if sup is None:
         out.append(_F(FindingType.UNKNOWN_SUPPLIER,
                       f"Dobavljac {inv.supplier_name} (PIB {inv.supplier_pib}) ne postoji u maticnim podacima."))
-    elif inv.bank_account and normalize_bank_account(inv.bank_account) != normalize_bank_account(sup.bank_account):
+    elif not inv.bank_account:
+        out.append(_F(FindingType.NO_BANK_ACCOUNT, "Faktura nema tekuci racun. Platiti samo na racun iz maticnih "
+                      f"podataka ({sup.bank_account})."))
+    elif normalize_bank_account(inv.bank_account) != normalize_bank_account(sup.bank_account):
         out.append(_F(FindingType.BANK_ACCOUNT_CHANGED,
                       f"Racun za uplatu {inv.bank_account} razlikuje se od racuna iz maticnih podataka "
                       f"({sup.bank_account}). Proveriti telefonom pre placanja.",
                       details={"invoice": inv.bank_account, "master": sup.bank_account}))
 
-    # 4. arithmetic
+    # 4. arithmetic: line = quantity x price, net = sum of lines, VAT by line, total = net + VAT
+    for ln in inv.lines:
+        computed = q2(ln.qty * ln.unit_price)
+        # prices are stored with two decimals, so a price like 12.3456 may differ by half a para per unit
+        if abs(computed - ln.net_amount) > max(tol_amt, abs(ln.qty) * Decimal("0.005")):
+            out.append(_F(FindingType.TOTAL_MISMATCH,
+                          f"Stavka {ln.line_no}: iznos {_money(ln.net_amount)} a kolicina puta cena je {_money(computed)}.",
+                          ln.line_no, {"line_net": str(ln.net_amount), "computed": str(computed)}))
+    line_net = sum((ln.net_amount for ln in inv.lines), Decimal("0"))
+    if abs(line_net - inv.net_amount) > tol_amt:
+        out.append(_F(FindingType.TOTAL_MISMATCH,
+                      f"Osnovica na fakturi je {_money(inv.net_amount)} a zbir stavki {_money(line_net)}.",
+                      details={"header_net": str(inv.net_amount), "sum_of_lines": str(line_net)}))
     line_vat = q2(sum((ln.net_amount * ln.vat_rate / 100 for ln in inv.lines), Decimal("0")))
     if abs(line_vat - inv.vat_amount) > tol_amt:
         out.append(_F(FindingType.VAT_MISMATCH,
@@ -108,7 +125,12 @@ def check_invoice(session: Session, inv: Invoice) -> list[_F]:
     if abs(inv.net_amount + inv.vat_amount - inv.total_amount) > tol_amt:
         out.append(_F(FindingType.TOTAL_MISMATCH, "Ukupan iznos nije jednak osnovici + PDV."))
 
-    # 5. 3-way match
+    # 5. 3-way match. Order prices are in RSD, so a foreign-currency invoice cannot be compared with them.
+    if inv.currency != "RSD":
+        out.append(_F(FindingType.FOREIGN_CURRENCY,
+                      f"Faktura je u valuti {inv.currency}. Cene nisu uporedjene sa narudzbenicom, koja je u RSD.",
+                      details={"currency": inv.currency}))
+        return out
     if sup is None:
         return out
     if not inv.order_reference:
