@@ -1,0 +1,10 @@
+[Unit]
+Description=Pull and check new invoices from SEF (timer)
+
+[Timer]
+OnCalendar=*:0/15
+Persistent=true
+RandomizedDelaySec=0
+
+[Install]
+WantedBy=timers.target

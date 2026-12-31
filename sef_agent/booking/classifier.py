@@ -9,6 +9,7 @@ The evaluation compares both on the same labelled lines.
 
 from __future__ import annotations
 
+import logging
 import re
 import unicodedata
 from dataclasses import dataclass
@@ -18,6 +19,9 @@ from pydantic import BaseModel, Field
 
 from ..domain.chart_of_accounts import ACCOUNT_GUIDE, EXPENSE_ACCOUNTS
 from .. import llm
+
+
+log = logging.getLogger(__name__)
 
 
 @dataclass
@@ -56,7 +60,7 @@ KEYWORDS: list[tuple[str, str]] = [
 class RuleClassifier:
     name = "rules"
 
-    def classify(self, line: LineInput) -> Classification:
+    def classify(self, line: LineInput, invoice_id: int | None = None) -> Classification:
         text = _norm(line.description)
         for pattern, account in KEYWORDS:
             if re.search(pattern, text):
@@ -132,3 +136,32 @@ class LLMClassifier:
         if a is None or a.account not in EXPENSE_ACCOUNTS:
             return Classification("5500", 0.0, "model nije vratio ispravan konto", "llm")
         return Classification(a.account, max(0.0, min(1.0, float(a.confidence))), a.reason, "llm")
+
+
+class FallbackClassifier:
+    """AI first. If the call fails, rules decide the line and the rationale says so.
+
+    After MAX_FAILURES failures in a row the AI is not called again by this object (one sync),
+    because every failed call has already waited through its own retries.
+    """
+
+    name = "llm+rules"
+    MAX_FAILURES = 2
+
+    def __init__(self, primary, backup=None):
+        self.primary, self.backup = primary, backup or RuleClassifier()
+        self.failures = 0
+        self._in_a_row = 0
+
+    def classify(self, line: LineInput, invoice_id: int | None = None) -> Classification:
+        if self._in_a_row < self.MAX_FAILURES:
+            try:
+                c = self.primary.classify(line, invoice_id=invoice_id)
+                self._in_a_row = 0
+                return c
+            except Exception as e:
+                self._in_a_row += 1
+                log.warning("AI booking failed (%s), using rules", type(e).__name__)
+        self.failures += 1
+        c = self.backup.classify(line)
+        return Classification(c.account, c.confidence, f"AI nije dostupan, pravilo: {c.reason}", c.source)

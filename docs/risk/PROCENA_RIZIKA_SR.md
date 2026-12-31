@@ -6,7 +6,20 @@ Samoprocena sopstvenog demo sistema, verzija `8fa8d8f` pre i `95226ac` posle isp
 
 **Pitanje:** da li bi lizing kompanija mogla da pusti ovog agenta u svoj proces ulaznih faktura?
 
-**Odgovor:** danas ne, sa pravim fakturama. Probni rad je moguć kad se ispuni šest uslova. Dva su ispunjena, jedan delimično.
+**Odgovor:** danas ne, sa pravim fakturama. Probni rad je moguć kad se ispuni šest uslova. Tri su ispunjena.
+
+## Dopuna posle ispravke sinhronizacije
+
+Istih 41 testova, ponovljeno 31.12.2026. posle drugog kruga ispravki: **prolazi 25** (pre toga 21). Tabele ispod i dalje pokazuju stanje na `95226ac`; ocene i registar se ponovo gledaju kad sistem bude radio kao servis (`ops/`).
+
+| ID | Test | Sada |
+|---|---|---|
+| T20 | Jedna pokvarena faktura ne zaustavlja ostale | **prolazi**: odlaže se, pokušava ponovo pri svakom preuzimanju i vidi se na ekranu |
+| T21 | Kad AI servis ne radi, fakture ipak stižu | **prolazi**: konto predlažu pravila i to piše u predlogu |
+| T28 | Odluke i zapisnik ostaju posle restarta | **prolazi**: restart više ne briše bazu |
+| T35 | Dva događaja u istom trenutku ne kvare zapisnik (PostgreSQL) | **prolazi**: upisi idu jedan po jedan |
+
+T21 i T28 su prilagođeni: T21 sada ide kroz novu sinhronizaciju, a T28 pokreće novu komandu za start.
 
 ## Uslovi za probni rad
 
@@ -14,7 +27,7 @@ Samoprocena sopstvenog demo sistema, verzija `8fa8d8f` pre i `95226ac` posle isp
 2. Provera da se stavke, osnovica i valuta slažu, i upozorenje kad nema tekućeg računa. (R03, R04) **ispunjeno**
 3. AI asistent prolazi test sa lažnim tekstom dobavljača. (R06) **ispunjeno u malom testu**
 4. Trajna baza, dnevna kopija, uspešna proba vraćanja i kontrolna vrednost dnevnika van sistema. (R09, R10) **otvoreno**
-5. Jedna loša faktura ili prekid AI servisa ne zaustavlja ostale. Odbijanje ide preko SEF broja. (R08, R11) **delimično: SEF broj da, loša faktura i prekid AI ne**
+5. Jedna loša faktura ili prekid AI servisa ne zaustavlja ostale. Odbijanje ide preko SEF broja. (R08, R11) **ispunjeno: SEF broj u prvom krugu ispravki, loša faktura i prekid AI u dopuni ispod**
 6. Ugovor sa AI dobavljačem bez obuke na podacima i nalog baze samo za čitanje. (R12, R14) **otvoreno**
 
 ## Rezultat

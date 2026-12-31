@@ -1,0 +1,44 @@
+# The SEF agent as a service on one small server. Synthetic invoices only.
+# Differences from ../docker-compose.yml: data survives restarts, no default password,
+# nothing listens on the public network interface, and memory and logs have limits.
+name: sef
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: ${DB_ADMIN_PASSWORD:?set it in ops/.env}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?set it in ops/.env}
+    volumes:
+      - db:/var/lib/postgresql/data
+      - ./db/init.sh:/docker-entrypoint-initdb.d/init.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U sef_app -d sef"]
+      interval: 5s
+      retries: 20
+    mem_limit: 512m
+    logging: &logs
+      driver: json-file
+      options: {max-size: 10m, max-file: "3"}
+  app:
+    build: ..
+    image: sef-agent:local
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg://sef_app:${APP_DB_PASSWORD}@db:5432/sef
+      SEF_MODE: mock
+      LLM_PROVIDER: ${LLM_PROVIDER:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      LLM_ATTEMPTS: "3"
+    volumes:
+      - inbox:/app/data
+    ports:
+      - "127.0.0.1:8000:8000"   # only nginx on this server can reach it
+    mem_limit: 700m
+    logging: *logs
+volumes:
+  db:
+  inbox:

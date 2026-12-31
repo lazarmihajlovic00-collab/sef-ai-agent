@@ -6,7 +6,7 @@ export type InvoiceRow = {
 export type Summary = {
   as_of: string; by_status: Record<string, number>; findings_by_type: Record<string, number>;
   pending_actions: number; open_payables: string; open_in_exception: string; due_this_month: string;
-  llm_enabled: boolean; llm_cost_usd: number;
+  llm_enabled: boolean; llm_cost_usd: number; set_aside: { sef_id: number; stage: string; since: string }[];
 };
 export type Action = {
   id: number; action: string; reason: string; proposed_by: string; status: string;

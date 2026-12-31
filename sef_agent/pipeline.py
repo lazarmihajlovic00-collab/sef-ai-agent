@@ -10,7 +10,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from . import audit
-from .booking.classifier import LLMClassifier, RuleClassifier
+from .booking.classifier import FallbackClassifier, LLMClassifier, RuleClassifier
 from .booking.proposer import propose_booking
 from .matching.engine import run_matching
 from .models import ActionRequest, ActionStatus, Invoice, InvoiceStatus, utcnow
@@ -23,7 +23,7 @@ DECIDED = (InvoiceStatus.APPROVED.value, InvoiceStatus.REJECTED.value)
 def default_classifier(session: Session):
     from . import llm
 
-    return LLMClassifier(session=session) if llm.llm_available() else RuleClassifier()
+    return FallbackClassifier(LLMClassifier(session=session)) if llm.llm_available() else RuleClassifier()
 
 
 def process_invoice(session: Session, inv: Invoice, classifier=None) -> Invoice:

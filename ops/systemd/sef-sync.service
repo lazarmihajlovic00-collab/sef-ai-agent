@@ -1,0 +1,11 @@
+[Unit]
+Description=Pull and check new invoices from SEF
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+User=sef
+WorkingDirectory=/opt/sef/ops
+ExecStart=/usr/bin/docker compose -f /opt/sef/ops/compose.yml exec -T app sef-agent sync
+TimeoutStartSec=15min

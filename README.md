@@ -159,6 +159,8 @@ sef-agent eval --qa
 
 Docker (app + PostgreSQL): `docker compose up --build`, then open http://localhost:8000.
 
+Running it as a service on one server (HTTPS, nightly backup, tested restore, monitoring): [ops/](ops/README.md).
+
 Against the real SEF demo environment: set `SEF_MODE=http`, `SEF_BASE_URL=https://demoefaktura.mfin.gov.rs` and
 `SEF_API_KEY` (generated in the SEF web app). Check the endpoint names in `sef/client.py` against the Swagger page
 of your environment first.

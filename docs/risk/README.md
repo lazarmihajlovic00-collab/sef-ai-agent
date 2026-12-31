@@ -6,7 +6,20 @@ Self-assessment of my own demo system at commit `8fa8d8f` before and `95226ac` a
 
 **Question:** could a leasing company let this agent into its invoice process?
 
-**Answer:** not today with real invoices. A pilot is possible once six conditions are met. Two are met and one is partly met.
+**Answer:** not today with real invoices. A pilot is possible once six conditions are met. Three are met.
+
+## Update after the sync fix
+
+Same 41 tests, repeated on 31 December 2026 after the second round of fixes: **25 pass** (21 before it). The tables below still show the state at `95226ac`; scores and the register are reviewed again when the system has run as a service (`ops/`).
+
+| ID | Test | Now |
+|---|---|---|
+| T20 | One broken invoice does not stop the others | **pass**: it is set aside, retried on every sync and shown on the dashboard |
+| T21 | When the AI service is down, invoices still arrive | **pass**: rules propose the booking and the proposal says so |
+| T28 | Decisions and the log survive a restart | **pass**: a restart no longer resets the database |
+| T35 | Two events at the same moment do not break the log (PostgreSQL) | **pass**: writers take turns |
+
+T21 and T28 were adapted: T21 now goes through the new sync, and T28 runs the new start command.
 
 ## Conditions for a pilot
 
@@ -14,7 +27,7 @@ Self-assessment of my own demo system at commit `8fa8d8f` before and `95226ac` a
 2. A check that lines, net total and currency agree, and a warning when there is no bank account. (R03, R04) **met**
 3. The AI assistant passes the test with false supplier text. (R06) **met in a small test**
 4. Persistent database, daily backup, a successful restore test, and a log control value kept outside the system. (R09, R10) **open**
-5. One bad invoice or an AI outage does not stop the rest. Rejection goes by SEF ID. (R08, R11) **partly: SEF ID yes, bad invoice and AI outage no**
+5. One bad invoice or an AI outage does not stop the rest. Rejection goes by SEF ID. (R08, R11) **met: SEF ID in the first round of fixes, bad invoice and AI outage in the update below**
 6. A contract with the AI provider with no training on the data, and a read-only database account. (R12, R14) **open**
 
 ## Result

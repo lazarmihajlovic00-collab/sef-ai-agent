@@ -12,6 +12,8 @@ COPY sef_agent ./sef_agent
 RUN pip install --no-cache-dir ".[postgres]"
 COPY --from=web /web/dist ./web/dist
 COPY docs ./docs
+RUN useradd --system --uid 10001 app && mkdir data && chown app data
+USER app
 ENV AS_OF_DATE=2026-11-19
 EXPOSE 8000
-CMD ["sh", "-c", "sef-agent seed --rules-only && sef-agent serve --host 0.0.0.0 --port 8000"]
+CMD ["sh", "-c", "sef-agent seed --rules-only --if-empty && sef-agent serve --host 0.0.0.0 --port 8000"]

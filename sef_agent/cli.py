@@ -15,15 +15,22 @@ from .booking.classifier import RuleClassifier
 from .config import settings
 from .db import SessionLocal, init_db, reset_db, session_scope
 from .domain.generator import TODAY, generate
-from .ingest import import_bank_statement, pull_from_sef
+from .ingest import import_bank_statement
 from .models import ActionRequest, Invoice
-from .pipeline import decide, default_classifier, process_invoice
+from .pipeline import decide
 from .sef.client import make_client
+from .sync import open_issues, run_sync
 
 DATA = Path("data")
 
 
 def cmd_seed(args) -> None:
+    if args.if_empty:
+        init_db()
+        with SessionLocal() as s:
+            if s.execute(select(Invoice.id).limit(1)).first():
+                print("database already has invoices, nothing changed")
+                return
     reset_db()
     with session_scope() as s:
         summary = generate(s, DATA, seed=args.seed)
@@ -52,14 +59,17 @@ def cmd_sync(args) -> None:
     init_db()
     client = make_client()
     with session_scope() as s:
-        new = pull_from_sef(s, client, date(2026, 1, 1), TODAY if settings.sef_mode == "mock" else date.today())
-        classifier = RuleClassifier() if getattr(args, "rules_only", False) else default_classifier(s)
-        for inv in sorted(new, key=lambda i: i.sef_id):
-            process_invoice(s, inv, classifier)
+        r = run_sync(s, client, date(2026, 1, 1), TODAY if settings.sef_mode == "mock" else date.today(),
+                     RuleClassifier() if getattr(args, "rules_only", False) else None)
+        issues = [(i.sef_id, i.stage, i.error, i.attempts) for i in open_issues(s)]
         statuses: dict[str, int] = {}
         for inv in s.execute(select(Invoice)).scalars():
             statuses[inv.status] = statuses.get(inv.status, 0) + 1
-    print(f"pulled {len(new)} new invoices from SEF ({settings.sef_mode}); status: {statuses}")
+    print(f"pulled {r.new} new invoices from SEF ({settings.sef_mode}); status: {statuses}")
+    for sef_id, stage, error, attempts in issues:
+        print(f"SET ASIDE {sef_id} ({stage}, {attempts} attempts): {error}")
+    if r.ai_failures:
+        print(f"AI SERVICE FAILED: {r.ai_failures} lines were booked by rules")
 
 
 def cmd_eval(args) -> None:
@@ -192,6 +202,7 @@ def main() -> None:
     a = sub.add_parser("seed", help="reset DB, generate demo data, pull from mock SEF, process")
     a.add_argument("--seed", type=int, default=7)
     a.add_argument("--rules-only", action="store_true", help="do not call the LLM while processing")
+    a.add_argument("--if-empty", action="store_true", help="do nothing if the database already has invoices")
     a.add_argument("--with-history", action="store_true", help="also accept the older clean invoices, as a person would")
     a.set_defaults(fn=cmd_seed)
     a = sub.add_parser("sync", help="pull new invoices from SEF and process them")

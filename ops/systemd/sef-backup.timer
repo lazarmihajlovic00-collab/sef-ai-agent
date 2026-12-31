@@ -1,0 +1,10 @@
+[Unit]
+Description=Back up the SEF agent to S3 (timer)
+
+[Timer]
+OnCalendar=*-*-* 02:30:00
+Persistent=true
+RandomizedDelaySec=300
+
+[Install]
+WantedBy=timers.target
