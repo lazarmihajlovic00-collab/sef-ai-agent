@@ -1,0 +1,269 @@
+{
+ "covers_from": "2026-04-01",
+ "changes": [
+  {
+   "doc": "zpdv",
+   "label": "član 33",
+   "applies_from": "2027-01-01",
+   "basis": "zakon 80/2026, član 17",
+   "now": "obaveza plaćanja PDV traje najmanje u tekućoj i narednoj kalendarskoj godini",
+   "before": "obaveza plaćanja PDV traje najmanje dve godine"
+  },
+  {
+   "doc": "zpdv",
+   "label": "član 34",
+   "applies_from": "2027-01-01",
+   "basis": "zakon 80/2026, član 17",
+   "now": "obaveza plaćanja PDV traje najmanje u tekućoj i narednoj kalendarskoj godini",
+   "before": "obaveza plaćanja PDV traje najmanje dve godine"
+  },
+  {
+   "doc": "zpdv",
+   "label": "član 38",
+   "applies_from": "2027-01-01",
+   "basis": "zakon 80/2026, član 17",
+   "now": "U slučaju iz stava 1. ovog člana, obaveza plaćanja PDV traje najmanje u tekućoj i narednoj kalendarskoj godini.",
+   "before": null
+  },
+  {
+   "doc": "zpdv",
+   "label": "član 38",
+   "applies_from": "2027-01-01",
+   "basis": "zakon 80/2026, član 17",
+   "now": "Poreski organ vodi evidenciju o svim obveznicima PDV kojima su izdate potvrde o izvršenom evidentiranju za PDV.",
+   "before": null
+  },
+  {
+   "doc": "zpdv",
+   "label": "član 38a",
+   "applies_from": "2027-01-01",
+   "basis": "zakon 80/2026, član 17",
+   "now": "*",
+   "before": null
+  },
+  {
+   "doc": "zpdv",
+   "label": "član 48",
+   "applies_from": "2026-12-15",
+   "basis": "zakon 80/2026, član 17",
+   "now": "Ako je obvezniku PDV iz stava 5. ovog člana odobrena promena poreskog perioda",
+   "before": null
+  },
+  {
+   "doc": "zpdv",
+   "label": "član 48",
+   "applies_from": "2026-12-15",
+   "basis": "zakon 80/2026, član 17",
+   "now": "Zahtev iz stava 6. ovog člana podnosi se počev od 20. decembra",
+   "before": null
+  },
+  {
+   "doc": "zpdv",
+   "label": "član 50",
+   "applies_from": "2027-01-01",
+   "basis": "zakon 80/2026, član 17",
+   "now": "Izuzetno od stava 1. ovog člana, obveznik PDV koji se briše",
+   "before": null
+  },
+  {
+   "doc": "zpdv",
+   "label": "član 50",
+   "applies_from": "2027-01-01",
+   "basis": "zakon 80/2026, član 17",
+   "now": "Ako obveznik PDV ne podnese poresku prijavu u roku iz stava 1.",
+   "before": null
+  },
+  {
+   "doc": "zpdv",
+   "label": "član 50",
+   "applies_from": "2027-01-01",
+   "basis": "zakon 80/2026, član 17",
+   "now": "Poreska prijava po službenoj dužnosti iz stava 6.",
+   "before": null
+  },
+  {
+   "doc": "zpdv",
+   "label": "član 50",
+   "applies_from": "2027-01-01",
+   "basis": "zakon 80/2026, član 17",
+   "now": "Ako se lice koje nije obveznik PDV",
+   "before": null
+  },
+  {
+   "doc": "zpdv",
+   "label": "član 50",
+   "applies_from": "2027-01-01",
+   "basis": "zakon 80/2026, član 17",
+   "now": "1) poresku prijavu u svojstvu poreskog dužnika",
+   "before": null
+  },
+  {
+   "doc": "zpdv",
+   "label": "član 50",
+   "applies_from": "2027-01-01",
+   "basis": "zakon 80/2026, član 17",
+   "now": "2) poresku prijavu u svojstvu obveznika PDV",
+   "before": null
+  },
+  {
+   "doc": "zpdv",
+   "label": "član 50",
+   "applies_from": "2027-01-01",
+   "basis": "zakon 80/2026, član 17",
+   "now": "Obveznik PDV iz člana 38. stav 1. ovog zakona, koji se nije evidentirao",
+   "before": null
+  },
+  {
+   "doc": "zpdv",
+   "label": "član 50",
+   "applies_from": "2027-01-01",
+   "basis": "zakon 80/2026, član 17",
+   "now": "Smatra se da je obveznik PDV korekcijom",
+   "before": null
+  },
+  {
+   "doc": "zpdv",
+   "label": "član 50",
+   "applies_from": "2027-01-01",
+   "basis": "zakon 80/2026, član 17",
+   "now": "Na radnju iz stava 9. ovog člana",
+   "before": null
+  },
+  {
+   "doc": "zpdv",
+   "label": "član 50a",
+   "applies_from": "2027-01-01",
+   "basis": "zakon 109/2025, član 12",
+   "now": "*",
+   "before": null
+  },
+  {
+   "doc": "zpdv",
+   "label": "član 50b",
+   "applies_from": "2027-01-01",
+   "basis": "zakon 109/2025, član 12",
+   "now": "*",
+   "before": null
+  },
+  {
+   "doc": "zpdv",
+   "label": "član 51",
+   "applies_from": "2027-01-01",
+   "basis": "zakon 80/2026, član 17",
+   "now": "*",
+   "before": null
+  },
+  {
+   "doc": "zpdv",
+   "label": "član 51a",
+   "applies_from": "2027-01-01",
+   "basis": "zakon 80/2026, član 17",
+   "now": "Obveznik je dužan da za poslednji poreski period kalendarske godine, odnosno poslednji poreski period obavesti poreski organ o:",
+   "before": "Obveznik je dužan da za poslednji poreski period kalendarske godine, odnosno poslednji poreski period uz poresku prijavu dostavi poreskom organu u elektronskom obliku obaveštenje o:"
+  },
+  {
+   "doc": "zpdv",
+   "label": "član 52",
+   "applies_from": "2027-01-01",
+   "basis": "zakon 80/2026, član 17",
+   "now": "veći od iznosa obračunatog PDV,",
+   "before": "veći od iznosa poreske obaveze,"
+  },
+  {
+   "doc": "zef",
+   "label": "član 2",
+   "applies_from": "2027-01-01",
+   "basis": "zakon 80/2026, član 7",
+   "now": "5b) \"prekogranični promet\"",
+   "before": null
+  },
+  {
+   "doc": "zef",
+   "label": "član 4b",
+   "applies_from": "2027-07-01",
+   "basis": "zakon 80/2026, član 7",
+   "now": "*",
+   "before": null
+  },
+  {
+   "doc": "zef",
+   "label": "član 4v",
+   "applies_from": "2027-01-01",
+   "basis": "zakon 80/2026, član 7",
+   "now": "*",
+   "before": null
+  },
+  {
+   "doc": "zef",
+   "label": "član 18",
+   "applies_from": "2027-01-01",
+   "basis": "zakon 80/2026, član 7",
+   "now": "(čl. 4, 4a i 4b);",
+   "before": "(čl. 4. i 4a);"
+  },
+  {
+   "doc": "zef",
+   "label": "član 18",
+   "applies_from": "2027-01-01",
+   "basis": "zakon 80/2026, član 7",
+   "now": "iz čl. 4, 4a i 4b ovog zakona",
+   "before": "iz čl. 4. i 4a ovog zakona"
+  },
+  {
+   "doc": "zeo",
+   "label": "član 3",
+   "applies_from": "2026-09-08",
+   "basis": "zakon 80/2026, član 8",
+   "now": "5v) kretanje manje količine dobara",
+   "before": null
+  },
+  {
+   "doc": "zeo",
+   "label": "član 3",
+   "applies_from": "2026-09-08",
+   "basis": "zakon 80/2026, član 8",
+   "now": "5g) kretanje dobara koja su vrednosni vaučeri",
+   "before": null
+  },
+  {
+   "doc": "zeo",
+   "label": "član 3",
+   "applies_from": "2026-09-08",
+   "basis": "zakon 80/2026, član 8",
+   "now": "Aktom ministra nadležnog za poslove finansija bliže se uređuju kriterijumi na osnovu kojih se određuje šta se smatra manjom količinom",
+   "before": null
+  },
+  {
+   "doc": "zeo",
+   "label": "član 4",
+   "applies_from": "2026-09-08",
+   "basis": "zakon 80/2026, član 8",
+   "now": "Prevoznik koji ne ispunjava uslove da pristupi i koristi sistem predstavlja",
+   "before": null
+  },
+  {
+   "doc": "zeo",
+   "label": "član 4",
+   "applies_from": "2026-09-08",
+   "basis": "zakon 80/2026, član 8",
+   "now": "ako je na adresnici naveden jedinstveni identifikacioni broj elektronske otpremnice poslate preko sistema elektronskih otpremnica.",
+   "before": "ukoliko je sadržina te pošiljke: korespondencija, dokument, knjiga, katalog, novina i/ili časopis."
+  },
+  {
+   "doc": "zeo",
+   "label": "član 7",
+   "applies_from": "2026-09-08",
+   "basis": "zakon 80/2026, član 8",
+   "now": "Ako prevoznik iz člana 4. stav 10. ovog zakona predstavlja",
+   "before": null
+  },
+  {
+   "doc": "zeo",
+   "label": "član 13",
+   "applies_from": "2026-09-08",
+   "basis": "zakon 80/2026, član 8",
+   "now": "4a) ne priloži preko sistema spoljni prikaz",
+   "before": null
+  }
+ ]
+}

@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useState } from "react";
 import {
-  Action, AuditRow, ChatReply, FINDING_LABEL, InvoiceDetail, InvoiceRow, Roi, STATUS_LABEL, Summary,
+  Action, AuditRow, ChatReply, Deadlines, FINDING_LABEL, InvoiceDetail, InvoiceRow, Roi, Source, STATUS_LABEL, Summary,
   api, dt, getUser, rsd, setUser,
 } from "./api";
 
-type Tab = "queue" | "invoices" | "chat" | "audit" | "roi";
+type Tab = "queue" | "deadlines" | "invoices" | "chat" | "audit" | "roi";
 const TABS: [Tab, string][] = [
-  ["queue", "Za odobrenje"], ["invoices", "Fakture"], ["chat", "Asistent"], ["audit", "Audit log"], ["roi", "Isplativost"],
+  ["queue", "Za odobrenje"], ["deadlines", "Rokovi i PDV"], ["invoices", "Fakture"], ["chat", "Asistent"], ["audit", "Audit log"], ["roi", "Isplativost"],
 ];
 
 export default function App() {
@@ -47,6 +47,7 @@ export default function App() {
 
       <main>
         {tab === "queue" && <Queue key={tick} onOpen={setOpenId} onChange={refresh} />}
+        {tab === "deadlines" && <DeadlinesView key={tick} onOpen={setOpenId} />}
         {tab === "invoices" && <Invoices key={tick} onOpen={setOpenId} />}
         {tab === "chat" && <Chat llm={summary?.llm_enabled ?? false} />}
         {tab === "audit" && <Audit key={tick} />}
@@ -128,6 +129,51 @@ function Queue({ onOpen, onChange }: { onOpen: (id: number) => void; onChange: (
         </table>
       </div>
       {!rows.length && <p className="muted">Nema predloga koji čekaju odobrenje.</p>}
+    </section>
+  );
+}
+
+const STATE_LABEL = { OPOMENA: "Poslednjih 5 dana", U_ROKU: "U roku", ISTEKAO: "Rok istekao" };
+const SUGGESTED = { PRIHVATITI: "Prihvatiti", PROVERITI: "Proveriti", ODBITI: "Odbiti" };
+
+function Rules({ rules }: { rules: Source[] }) {
+  return (
+    <ul className="sources">{rules.map((s, k) => (
+      <li key={k}><a href={s.url} target="_blank" rel="noreferrer">{s.source}</a> <q>{s.quote}</q>{s.applies_from && <em> važi od {s.applies_from.split("-").reverse().map(Number).join(".")}.</em>}</li>
+    ))}</ul>
+  );
+}
+
+function DeadlinesView({ onOpen }: { onOpen: (id: number) => void }) {
+  const [d, setD] = useState<Deadlines | null>(null);
+  const [err, setErr] = useState("");
+  useEffect(() => { api.deadlines().then(setD).catch((e) => setErr(String(e))); }, []);
+  if (err) return <p className="error">{err}</p>;
+  if (!d) return <p className="muted">Učitavanje…</p>;
+  return (
+    <section>
+      <p className="lead">
+        PDV od <b>{rsd(d.vat_that_can_still_enter_its_own_period)}</b> ulazi u prijavu za svoj mesec samo ako se fakture
+        prihvate do <b>{dt(d.next_vat_cutoff)}</b>. Još <b>{rsd(d.vat_already_moved_to_a_later_period)}</b> je već prešlo u
+        kasniji mesec, jer fakture nisu rešene na vreme. Taj PDV nije izgubljen, ali se odbija kasnije.
+      </p>
+      <div className="table-wrap">
+        <table>
+          <thead><tr><th>Rok</th><th>Faktura</th><th>Dobavljač</th><th>Odgovoriti do</th><th>Smatra se odbijenom posle</th><th className="num">PDV</th><th>Ulazi u prijavu za</th><th>Predlog</th></tr></thead>
+          <tbody>{d.rows.map((r) => (
+            <tr key={r.id} onClick={() => onOpen(r.id)} className="clickable">
+              <td className="nowrap"><span className={`tag ${r.state === "U_ROKU" ? "" : "danger"}`}>{STATE_LABEL[r.state]}</span></td>
+              <td className="nowrap">{r.number}</td><td>{r.supplier}</td><td className="nowrap">{dt(r.respond_by)}</td>
+              <td className="nowrap">{dt(r.counts_as_rejected_after)}</td><td className="num">{rsd(r.vat)}</td>
+              <td className="nowrap">{r.vat_period_if_accepted_today ?? "-"}{r.vat_already_moved ? <small className="muted"> (kasni)</small> : null}</td>
+              <td>{SUGGESTED[r.suggested]}</td>
+            </tr>
+          ))}</tbody>
+        </table>
+      </div>
+      <h3>Na osnovu čega</h3>
+      <Rules rules={d.rules} />
+      <p className="muted small">{d.assumptions}</p>
     </section>
   );
 }
@@ -237,6 +283,8 @@ const EXAMPLES = [
   "Koje fakture imaju razliku u ceni u odnosu na narudžbenicu?",
   "Kod kog dobavljača smo imali najveći trošak u oktobru?",
   "Koliko je ukupno dospelo a nije plaćeno?",
+  "Šta moram da rešim da PDV za novembar ne pređe u decembar, i po kom članu?",
+  "Da li već moramo da šaljemo e-otpremnice drugim firmama?",
 ];
 
 function Chat({ llm }: { llm: boolean }) {
@@ -263,6 +311,7 @@ function Chat({ llm }: { llm: boolean }) {
             {m.r ? (
               <div className="a">
                 <p>{m.r.answer}</p>
+                {m.r.sources.length > 0 && <Rules rules={m.r.sources} />}
                 <small className="muted">alati: {m.r.tool_calls.map((t) => t.name).join(", ") || "-"} · ${m.r.cost_usd.toFixed(4)} · {(m.r.latency_ms / 1000).toFixed(1)} s</small>
               </div>
             ) : m.err ? <p className="error">{m.err}</p> : <p className="muted">Agent radi…</p>}
@@ -270,7 +319,7 @@ function Chat({ llm }: { llm: boolean }) {
         ))}
       </div>
       <form onSubmit={(e) => { e.preventDefault(); send(q); }} className="ask">
-        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Pitajte nešto o ulaznim fakturama…" />
+        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Pitajte nešto o ulaznim fakturama ili propisima…" />
         <button className="primary" disabled={busy}>Pošalji</button>
       </form>
     </section>

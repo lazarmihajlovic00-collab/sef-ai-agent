@@ -10,12 +10,14 @@ from __future__ import annotations
 import json
 import time
 from dataclasses import dataclass, field
+from datetime import date
 
 from sqlalchemy.orm import Session
 
-from .. import llm
+from .. import deadlines, llm
 from ..models import Invoice
 from ..pipeline import request_rejection
+from ..rag.answer import answer_question
 from . import queries
 
 MAX_TURNS = 8
@@ -29,6 +31,11 @@ Pravila:
 - Za dugovanja koristi alat payables; za trosak po dobavljacu spend_by_supplier; za fakture sa
   odstupanjima list_exceptions; za detalje jedne fakture get_invoice. run_sql koristi samo kada
   nijedan drugi alat ne odgovara na pitanje.
+- Za rokove i PDV konkretnih faktura koristi decision_deadlines i uz rok navedi clan zakona iz polja rules.
+  PDV koji je presao u kasniji period nije izgubljen, samo se kasnije odbija.
+- Za pitanja o propisima (rokovi, obaveze, izuzeci, PDV, rad SEF-a) koristi ask_rules i prenesi njegov odgovor bez
+  dodavanja, uz naziv izvora. Ako vrati found=false, reci da u dokumentima nema odgovora i nemoj odgovarati
+  iz opsteg znanja. Ako pitanje trazi i podatke o fakturama i propis, koristi oba alata.
 - "Do kraja meseca" znaci do poslednjeg dana tekuceg meseca u odnosu na datum as_of.
 - Iznose pisi u formatu 1.234.567,89 RSD. Kada je deo iznosa u fakturama sa odstupanjima, to napomeni.
 - Ne mozes sam da proknjizis, platis, prihvatis ili odbijes fakturu. Mozes samo da zatrazis odbijanje
@@ -64,6 +71,14 @@ TOOLS = [
           {"number": {"type": "string"}}, ["number"]),
     _tool("run_sql", "Jedan SELECT upit nad bazom (samo citanje, najvise 50 redova).",
           {"query": {"type": "string"}}, ["query"]),
+    _tool("decision_deadlines", "Fakture o kojima jos nije odluceno: do kada treba prihvatiti ili odbiti svaku, kada se "
+          "smatra odbijenom, u koji PDV period ulazi njen PDV i koliko PDV-a je vec presao u kasniji period. Vraca i "
+          "recenice zakona na kojima se rokovi zasnivaju. limit je najveci broj faktura u listi.",
+          {"supplier_query": _NULLABLE_STR, "limit": {"type": "integer"}}, ["supplier_query", "limit"]),
+    _tool("ask_rules", "Odgovor iz propisa i uputstava o e-fakturama i PDV-u, sa proverenim citatima. Ne zna nista "
+          "o fakturama firme. question je celo pitanje na srpskom. date (YYYY-MM-DD) je dan za koji pravilo treba da "
+          "vazi, na primer datum fakture; null za danas.",
+          {"question": {"type": "string"}, "date": _NULLABLE_STR}, ["question", "date"]),
     _tool("request_invoice_rejection", "Kreira ZAHTEV za odbijanje fakture u SEF-u. Zahtev ne izvrsava nista "
           "dok ga odgovorna osoba ne odobri.",
           {"number": {"type": "string"}, "reason": {"type": "string"}}, ["number", "reason"]),
@@ -79,9 +94,22 @@ class AgentResult:
     output_tokens: int = 0
     cost_usd: float = 0.0
     latency_ms: int = 0
+    sources: list[dict] = field(default_factory=list)  # checked citations from ask_rules
 
 
-def _execute(session: Session, name: str, args: dict, user: str) -> dict:
+def _execute(session: Session, name: str, args: dict, user: str, result: AgentResult) -> dict:
+    if name == "decision_deadlines":
+        out = deadlines.report(session, args.get("supplier_query"), limit=int(args.get("limit") or 10))
+        result.sources += [s for s in out.get("rules", []) if s not in result.sources]
+        return out
+    if name == "ask_rules":
+        r = answer_question(args["question"], session,
+                            today=date.fromisoformat(args["date"]) if args.get("date") else None)
+        result.cost_usd += r.cost_usd
+        result.sources += [s for s in r.sources if s not in result.sources]
+        return {"found": r.found, "answer": r.answer,
+                "sources": [{k: s[k] for k in ("source", "quote", "version", "applies_from") if k in s}
+                            for s in r.sources]}
     if name == "payables":
         return queries.payables(session, args.get("supplier_query"), args.get("due_until"),
                                 bool(args.get("overdue_only")))
@@ -154,7 +182,7 @@ def _ask_anthropic(session: Session, prompt: str, user: str, history: list | Non
             break
         results = []
         for tu in tool_uses:
-            out = _execute(session, tu.name, tu.input, user)
+            out = _execute(session, tu.name, tu.input, user, result)
             result.tool_calls.append({"name": tu.name, "input": tu.input})
             results.append({"type": "tool_result", "tool_use_id": tu.id,
                             "content": json.dumps(out, ensure_ascii=False, default=str),
@@ -197,7 +225,7 @@ def _ask_gemini(session: Session, prompt: str, user: str) -> AgentResult:
         parts = []
         for fc in calls:
             args = dict(fc.args or {})
-            out = _execute(session, fc.name, args, user)
+            out = _execute(session, fc.name, args, user, result)
             result.tool_calls.append({"name": fc.name, "input": args})
             parts.append(types.Part.from_function_response(
                 name=fc.name, response={"result": json.loads(json.dumps(out, ensure_ascii=False, default=str))}))

@@ -44,7 +44,8 @@ def test_exposes_no_tool_that_decides_or_runs_sql(session):
 
     tools, resources, prompts = asyncio.run(go())
     writers = {t.name for t in tools if not t.annotations.read_only_hint}
-    assert {t.name for t in tools} == {"payables", "spend_by_supplier", "list_exceptions", "get_invoice",
+    assert {t.name for t in tools} == {"payables", "spend_by_supplier", "list_exceptions", "get_invoice", "search_rules",
+                                       "decision_deadlines",
                                        "request_invoice_rejection"}
     assert writers == {"request_invoice_rejection"}
     assert [str(r.uri) for r in resources] == ["sef://kontrole"]
