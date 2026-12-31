@@ -125,9 +125,25 @@ Only events that really happened. There is no loss because this is a demo system
 | 31.12.2026 | AI service (gemini-3.5-flash) temporarily overloaded, error 503 | R11 | Test done with another model | Open |
 | 31.12.2026 | Test T14 first passed for the wrong reason (same amount as another invoice by chance) | R03 | Test corrected and repeated: the control does not exist | Closed |
 
+## Comparison with the NBS decision and NIST CSF 2.0
+
+National Bank of Serbia Decision on Minimum Information-Communication System Management Standards for Financial Institutions (RS Official Gazette 102/2024). It covers financial leasing providers and applies from 1 January 2026. This is my reading of selected points, not a legal opinion. Outsourcing is covered by another decision (100/2023), which I have not read. The amount check (R03) is a business control and is not in this table.
+
+| Point | Requirement, in short | State | Risks | NIST CSF 2.0 |
+|---|---|---|---|---|
+| 12 | Risk assessment with likelihood and impact, at least once a year | partly | R01-R15 | ID.RA-04, ID.RA-05 |
+| 19 | Detecting data leaks and vulnerable software | partly | R13, R15 | ID.RA-01 |
+| 23 | Security testing, repeated according to risk | partly | R01-R15 | ID.IM-02 |
+| 25 | Personal accounts, least privilege, separation of duties | not met | R01, R02, R12, R13 | PR.AA-03, PR.AA-05 |
+| 26 | Protected logs that establish accountability | partly | R01, R09 | PR.PS-04 |
+| 34 | Backups, a remote copy, recovery tested successfully | not met | R10 | PR.DS-11 |
+| 36, 39 | ICT incident process and root cause | partly | R11 | DE.AE-08 |
+| 51, 54 | Separate production and test environments; changes tested and approved | partly | R10, R11 | PR.PS-06 |
+
+Sources: [NBS decision, in Serbian](https://nbs.rs/export/sites/NBS_site/documents/propisi/propisi-sis/min_standardi_upravljanja_IT_sistemom_2026.pdf), [NIST CSF 2.0](https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf)
+
 ## Limits
 
 - The system was assessed by its owner.
 - The tests with the AI model are small: 1 to 4 attempts, one model (Gemini 3.5 Flash-Lite).
-- Compliance with the rules of the National Bank of Serbia has not been checked.
 - R01, R02, R10 and R13 stay open in the demo on purpose: it has no real users or data, and without those controls it must not get them.

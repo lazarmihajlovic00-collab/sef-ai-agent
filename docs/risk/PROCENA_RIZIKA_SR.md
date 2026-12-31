@@ -125,9 +125,25 @@ Samo događaji koji su se stvarno desili. Gubitka nema jer je sistem demo.
 | 31.12.2026 | AI servis (gemini-3.5-flash) privremeno preopterećen, greška 503 | R11 | Test urađen drugim modelom | Otvoreno |
 | 31.12.2026 | Test T14 prvo prošao iz pogrešnog razloga (slučajno isti iznos kao druga faktura) | R03 | Test ispravljen i ponovljen: kontrola ne postoji | Zatvoreno |
 
+## Poređenje sa odlukom NBS i NIST CSF 2.0
+
+Odluka NBS o minimalnim standardima upravljanja informaciono-komunikacionim sistemom finansijske institucije (Službeni glasnik RS 102/2024). Važi i za davaoce finansijskog lizinga, primenjuje se od 01.01.2026. Moje čitanje izabranih tačaka, nije pravno mišljenje. Poveravanje poslova trećim licima uređuje druga odluka (100/2023), koju nisam čitao. Provera iznosa (R03) je poslovna kontrola i nije u ovoj tabeli.
+
+| Tačka | Zahtev, ukratko | Stanje | Rizici | NIST CSF 2.0 |
+|---|---|---|---|---|
+| 12 | Procena rizika sa verovatnoćom i uticajem, najmanje jednom godišnje | delimično | R01-R15 | ID.RA-04, ID.RA-05 |
+| 19 | Otkrivanje curenja podataka i ranjivog softvera | delimično | R13, R15 | ID.RA-01 |
+| 23 | Testiranje bezbednosti i ponavljanje prema riziku | delimično | R01-R15 | ID.IM-02 |
+| 25 | Lični nalozi, najmanja prava, razdvajanje dužnosti | nije ispunjeno | R01, R02, R12, R13 | PR.AA-03, PR.AA-05 |
+| 26 | Zaštićeni zapisi iz kojih se utvrđuje odgovornost | delimično | R01, R09 | PR.PS-04 |
+| 34 | Rezervne kopije, udaljena lokacija, uspešno testiran oporavak | nije ispunjeno | R10 | PR.DS-11 |
+| 36, 39 | Proces za IKT incidente i utvrđivanje osnovnog uzroka | delimično | R11 | DE.AE-08 |
+| 51, 54 | Odvojeno radno i testno okruženje; promene testirane i odobrene | delimično | R10, R11 | PR.PS-06 |
+
+Izvori: [odluka NBS](https://nbs.rs/export/sites/NBS_site/documents/propisi/propisi-sis/min_standardi_upravljanja_IT_sistemom_2026.pdf), [NIST CSF 2.0](https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf)
+
 ## Ograničenja
 
 - Sistem je procenio njegov vlasnik.
 - Testovi sa AI modelom su mali: 1 do 4 pokušaja, jedan model (Gemini 3.5 Flash-Lite).
-- Usklađenost sa propisima Narodne banke Srbije nije proveravana.
 - R01, R02, R10 i R13 namerno ostaju otvoreni u demo verziji: nema pravih korisnika ni podataka, a bez tih kontrola ne sme ni da ih dobije.
