@@ -14,6 +14,7 @@ dependencies = [
     "anthropic>=0.70",
     "google-genai>=1.0",
     "mcp>=2.4,<3",
+    "numpy>=2.0",
 ]
 
 [project.optional-dependencies]
@@ -29,6 +30,9 @@ build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
 include = ["sef_agent*"]
+
+[tool.setuptools.package-data]
+sef_agent = ["eval/*.json", "rag/corpus/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

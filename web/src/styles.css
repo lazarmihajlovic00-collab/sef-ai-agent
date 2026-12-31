@@ -77,3 +77,4 @@ tr.clickable { cursor: pointer; } tr.clickable:hover td { background: color-mix(
 footer { margin-top: 32px; color: var(--muted); font-size: 12px; }
 code { font-size: 12px; }
 .nowrap { white-space: nowrap; }
+.sources { margin: 8px 0; padding-left: 18px; font-size: 13px; } .sources li { margin: 4px 0; } .sources q { color: inherit; opacity: .8; }

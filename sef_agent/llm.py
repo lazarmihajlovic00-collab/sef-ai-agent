@@ -7,6 +7,7 @@ LLM_PROVIDER=anthropic|gemini picks the provider. Left empty, the provider whose
 from __future__ import annotations
 
 import os
+import threading
 import time
 from contextlib import contextmanager
 
@@ -67,6 +68,7 @@ def chat_model() -> str:
     return os.environ.get("CHAT_MODEL") or DEFAULT_MODELS[provider() or "anthropic"]["chat"]
 
 
+_client_lock = threading.Lock()
 _clients: dict = {}
 
 
@@ -80,16 +82,17 @@ def client():
 
 
 def gemini_client():
-    if "gemini" not in _clients:
-        from google import genai
-        from google.genai import types
+    with _client_lock:  # two requests at once must not create two clients: the replaced one closes under its user
+        if "gemini" not in _clients:
+            from google import genai
+            from google.genai import types
 
-        # Free-tier keys are rate limited per minute; retry 429/5xx with exponential backoff.
-        retry = types.HttpRetryOptions(attempts=8, initial_delay=5, max_delay=90, exp_base=2,
-                                       http_status_codes=[429, 500, 503, 504])
-        _clients["gemini"] = genai.Client(api_key=_gemini_key(),
-                                          http_options=types.HttpOptions(api_version="v1beta", retry_options=retry))
-    return _clients["gemini"]
+            # Free-tier keys are rate limited per minute; retry 429/5xx with exponential backoff.
+            retry = types.HttpRetryOptions(attempts=8, initial_delay=5, max_delay=90, exp_base=2,
+                                           http_status_codes=[429, 500, 503, 504])
+            _clients["gemini"] = genai.Client(api_key=_gemini_key(), http_options=types.HttpOptions(
+                api_version="v1beta", retry_options=retry))
+        return _clients["gemini"]
 
 
 def cost_usd(model: str, input_tokens: int, output_tokens: int, cache_read: int = 0) -> float:

@@ -26,7 +26,9 @@ That work is repetitive, error-prone and the place where duplicate payments and 
 | Arithmetic | VAT per rate and totals | rules |
 | Booking proposal | account per line: item master, or LLM classification with structured output for free-text lines (Claude or Gemini) | LLM + rules |
 | Questions in Serbian | tool-using agent; every number comes from SQL tools | LLM |
-| Same data inside Claude Desktop or another MCP host | MCP server with 4 read-only tools and 1 request tool | LLM |
+| Same data inside Claude Desktop or another MCP host | MCP server with 6 read-only tools and 1 request tool | LLM |
+| Rules questions | search in the law text **as it applied on the asked date**; quotes checked word for word by code | LLM + code |
+| Deadlines and VAT period per invoice | last day to answer, day it counts as rejected, VAT return it goes into, with the article | rules |
 | Accept / reject in SEF, booking | `ActionRequest` waiting for a named person | **person** |
 | Audit | SHA-256 hash chain over every event | system |
 
@@ -45,6 +47,8 @@ flowchart LR
   UI -->|accept / reject| SEF
   CHAT[Chat agent<br/>Claude or Gemini + tools] -->|read-only SQL tools| DB
   CHAT -->|request rejection only| ACT
+  LAW[(Laws and rulebook<br/>373 passages)] -->|text on a date,<br/>checked quotes| CHAT
+  LAW -->|passages with dates| MCP
   HOST[Claude Desktop, Claude Code<br/>or another MCP host] -->|MCP over stdio| MCP[MCP server]
   MCP -->|same read-only queries| DB
   MCP -->|request rejection only| ACT
@@ -77,6 +81,62 @@ be answered correctly. The Anthropic path (`claude-haiku-5-5` / `claude-opus-5-5
 
 The detection numbers prove the controls work as specified. The same team wrote the data generator, so they are not
 a real-world accuracy estimate; that needs a pilot on a company's own SEF data.
+
+### Questions about the rules
+
+Measured with `sef-agent rules-eval --answers` on 82 test questions in Serbian that were written and committed before the
+first run on them. Nothing was tuned after that run. Full report with every miss:
+[docs/rules_eval_report.md](docs/rules_eval_report.md).
+
+| | Result (gemini-3.5-flash-lite, 2026-12-31) |
+|---|---|
+| All test questions answered correctly, with a checked quote from the right article | **78 of 82** |
+| Same question asked at two dates, text rebuilt for the date | **25 of 26** (right at both dates: 12 of 13) |
+| The same 26 questions on the newest text, with the date only in the question | 16 of 26 (right at both dates: 3 of 13) |
+| Questions whose answer is not in the documents, correctly refused | 12 of 12 |
+| Right article among the first 6 search results | 96.5% (keywords alone: 84.2%) |
+| Cost per question | ~$0.0017 at paid list price |
+
+What the misses and a reading of all answers by hand show:
+
+- **Three times the agent said "not in the documents" although the article was there**, once for an important question:
+  may VAT be deducted for an invoice that was not accepted in SEF. It never gave a wrong rule in this set. The
+  deadlines table does show that rule (VAT Act, article 28) next to each invoice.
+- **One answer marked wrong is right.** For purchases from farmers in August 2027 the agent correctly said "yes", but the
+  test also required the 12th of the month, which the question did not ask for.
+- **One answer marked right is weak.** Asked in February 2027 about mistakes in delivery notes, it quoted the grace period
+  "until 1 January 2027" and did not say that the period is over.
+- **Wording still matters.** In a manual trial the chat agent shortened the question before the search and twice got "not
+  in the documents" for a question that works in full. It now passes the user's own words.
+- In 3 of the 25 date answers the correct reply was "not in the documents", because the older wording is not included.
+
+The embeddings alone put the right article first slightly more often than the combined search (82.5% and 78.9%). The
+combination is kept because it also works without an API key and finds exact codes; with 57 questions the difference is
+two of them.
+
+## Law, dates and code
+
+The published consolidated laws already contain rules that start on 1 January and 1 July 2027, without saying so in the
+article. Three things follow from that:
+
+- **The text is rebuilt for the date.** `rag/corpus/changes.json` holds each change of law 80/2026, its start date, the
+  article that sets the date, and the old words where the amending law states them.
+- **Every deadline in code points to its sentence.** `sef-agent rules-update` downloads the current law, compares it
+  article by article, and names the control whose sentence changed.
+- **Every undecided invoice shows what waiting costs.** `sef-agent deadlines` gives the last day to answer (15 days, then 5
+  more after the reminder), and the VAT return the invoice goes into. Accepting after the 10th moves the VAT to a later
+  return; it is not lost.
+
+```bash
+sef-agent rules "Mala firma dobrovoljno ulazi u PDV. Koliko najmanje ostaje?" --date 2026-11-15   # two years
+sef-agent rules "Mala firma dobrovoljno ulazi u PDV. Koliko najmanje ostaje?" --date 2027-02-01   # this and next year
+sef-agent seed --with-history && sef-agent deadlines
+```
+
+![Deadlines and VAT](docs/screenshots/05_deadlines.png)
+![The assistant answers with the article and the date](docs/screenshots/06_rules.png)
+
+This shows the text of the law; it is not tax advice.
 
 ## Quick start
 
@@ -118,6 +178,8 @@ Any other stdio MCP host works with the same command, arguments and environment.
 | Exposed | What it is |
 |---|---|
 | `payables`, `spend_by_supplier`, `list_exceptions`, `get_invoice` | read-only tools, same SQL as the dashboard agent |
+| `decision_deadlines` | undecided invoices: deadline, VAT period, sentences of the law behind them |
+| `search_rules` | passages of the law as they applied on a date, later rules listed separately |
 | `request_invoice_rejection` | creates a request that a person approves or denies in the dashboard |
 | `sef://kontrole` | resource: what each control finding means |
 | `jutarnji_pregled` | prompt: a ready-made morning review |
@@ -135,14 +197,16 @@ sef_agent/
   booking/      account classification (rules, LLM) and journal-entry proposal
   agent/        chat agent loop and read-only query tools
   domain/       chart of accounts excerpt, synthetic data generator
-  eval/         evaluation runner and hand-written hard set
+  rag/          laws, search, text on a date, checked quotes, link between law and code
+  eval/         evaluation runners, hand-written hard set, 99 rules questions
   api/          FastAPI app (REST + dashboard)
   mcp_server.py MCP server (tools, resource, prompt)
+  deadlines.py  answer deadline and VAT period of each undecided invoice
   pipeline.py   processing and the human approval step
   audit.py      hash-chained audit log
   roi.py        business-case calculator
 web/            React + TypeScript dashboard (Vite)
-tests/          33 tests, including both agent loops (Claude, Gemini) with scripted fake models and the MCP server
+tests/          64 tests, including the law text on a date, both agent loops (Claude, Gemini) with scripted fake models and the MCP server
                 through a real MCP client
 ```
 
@@ -152,6 +216,11 @@ tests/          33 tests, including both agent loops (Claude, Gemini) with scrip
 - Booking export to a specific ERP (Pantheon, Minimax, SAP B1) is not built; proposals are stored as JSON entries.
 - The chart of accounts is a simplified excerpt; account labels in the hard set were not reviewed by a certified
   accountant.
+- The documents are 4 consolidated texts from paragraf.rs, retrieved on 2026-12-30: e-invoicing law and rulebook, VAT law,
+  delivery-note law. The Ministry's own guides are not included, because its site refused the download. Older versions
+  are not included, so answers are complete only for dates from 1 April 2026.
+- Start dates in `changes.json` are entered by hand after each amendment. The rules questions were written by the builder
+  and not reviewed by a tax adviser.
 - `run_sql` is guarded (single SELECT, keyword block, savepoint rollback); in production it should also connect with a
   read-only database role.
 
